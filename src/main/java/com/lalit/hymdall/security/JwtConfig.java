@@ -22,7 +22,17 @@ import java.security.interfaces.RSAPublicKey;
 import java.security.spec.PKCS8EncodedKeySpec;
 import java.security.spec.X509EncodedKeySpec;
 import java.util.Base64;
+import java.util.UUID;
 
+import org.springframework.security.oauth2.core.OAuth2Error;
+import org.springframework.security.oauth2.core.OAuth2TokenValidator;
+import org.springframework.security.oauth2.core.OAuth2TokenValidatorResult;
+import org.springframework.security.oauth2.core.DelegatingOAuth2TokenValidator;
+import org.springframework.security.oauth2.jose.jws.SignatureAlgorithm;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.security.oauth2.jwt.JwtValidators;
+import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
+import org.springframework.security.oauth2.jwt.JwtDecoder;
 @Configuration
 public class JwtConfig {
 
@@ -73,11 +83,51 @@ public class JwtConfig {
         return new NimbusJwtEncoder(jwkSource);
     }
 
+
     @Bean
     public JwtDecoder jwtDecoder(RSAKey rsaKey) throws JOSEException {
 
-        return NimbusJwtDecoder
+        NimbusJwtDecoder decoder = NimbusJwtDecoder
                 .withPublicKey(rsaKey.toRSAPublicKey())
+                .signatureAlgorithm(SignatureAlgorithm.RS256)
                 .build();
+
+        // Validate issuer and standard timestamp claims
+        OAuth2TokenValidator<Jwt> issuerValidator =
+                JwtValidators.createDefaultWithIssuer("hymdall");
+
+        // Validate the user's UUID
+        OAuth2TokenValidator<Jwt> subjectValidator = jwt -> {
+
+            String subject = jwt.getSubject();
+
+            if (subject == null || subject.isBlank()) {
+                return OAuth2TokenValidatorResult.failure(
+                        new OAuth2Error("invalid_token", "Missing subject")
+                );
+            }
+
+            try {
+                UUID.fromString(subject);
+            } catch (IllegalArgumentException exception) {
+                return OAuth2TokenValidatorResult.failure(
+                        new OAuth2Error("invalid_token", "Invalid user UUID")
+                );
+            }
+
+            return OAuth2TokenValidatorResult.success();
+        };
+
+        // Combine both validators
+        OAuth2TokenValidator<Jwt> validator =
+                new DelegatingOAuth2TokenValidator<>(
+                        issuerValidator,
+                        subjectValidator
+                );
+
+        decoder.setJwtValidator(validator);
+
+        return decoder;
     }
+
 }

@@ -52,4 +52,8 @@ public class AuthController {
 
         return ResponseEntity.ok(response);
     }
+    @GetMapping("/test")
+    public ResponseEntity<String> test() {
+        return ResponseEntity.ok("JWT authentication successful");
+    }
 }
