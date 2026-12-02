@@ -1,22 +1,32 @@
 package com.lalit.hymdall.controller;
 
+import com.lalit.hymdall.dto.LoginRequest;
+import com.lalit.hymdall.dto.LoginResponse;
 import com.lalit.hymdall.dto.UserRegistrationRequest;
 import com.lalit.hymdall.dto.UserRegistrationResponse;
 import com.lalit.hymdall.entity.User;
+import com.lalit.hymdall.service.AuthenticationService;
 import com.lalit.hymdall.service.UserRegistrationService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.AnonymousAuthenticationProvider;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/v1/auth")
 public class AuthController {
-
+    private final AuthenticationService authenticationService;
     private final UserRegistrationService userRegistrationService;
 
-    public AuthController(UserRegistrationService userRegistrationService) {
+    public AuthController(
+            UserRegistrationService userRegistrationService,
+            AuthenticationService authenticationService) {
+
         this.userRegistrationService = userRegistrationService;
+        this.authenticationService = authenticationService;
     }
+
 
     @PostMapping("/register")
     @ResponseStatus(HttpStatus.CREATED)
@@ -32,5 +42,14 @@ public class AuthController {
                 user.getEmail(),
                 user.getCreatedAt()
         );
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<LoginResponse> login(
+            @Valid @RequestBody LoginRequest request
+    ) {
+        LoginResponse response = authenticationService.authenticate(request);
+
+        return ResponseEntity.ok(response);
     }
 }
