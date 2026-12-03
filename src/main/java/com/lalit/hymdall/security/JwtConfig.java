@@ -97,13 +97,19 @@ public class JwtConfig {
                 JwtValidators.createDefaultWithIssuer("hymdall");
 
         // Validate the user's UUID
+
+
         OAuth2TokenValidator<Jwt> subjectValidator = jwt -> {
 
             String subject = jwt.getSubject();
 
             if (subject == null || subject.isBlank()) {
                 return OAuth2TokenValidatorResult.failure(
-                        new OAuth2Error("invalid_token", "Missing subject")
+                        new OAuth2Error(
+                                "invalid_token",
+                                "Missing subject",
+                                null
+                        )
                 );
             }
 
@@ -111,13 +117,16 @@ public class JwtConfig {
                 UUID.fromString(subject);
             } catch (IllegalArgumentException exception) {
                 return OAuth2TokenValidatorResult.failure(
-                        new OAuth2Error("invalid_token", "Invalid user UUID")
+                        new OAuth2Error(
+                                "invalid_token",
+                                "Invalid user UUID",
+                                null
+                        )
                 );
             }
 
             return OAuth2TokenValidatorResult.success();
         };
-
         // Combine both validators
         OAuth2TokenValidator<Jwt> validator =
                 new DelegatingOAuth2TokenValidator<>(

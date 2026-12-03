@@ -23,10 +23,6 @@ public class JwtService {
     public String generateAccessToken(UUID userId) {
 
         Instant now = Instant.now();
-        Instant expiresAt = now.plus(
-                ACCESS_TOKEN_DURATION_MINUTES,
-                ChronoUnit.MINUTES
-        );
         JwtClaimsSet claims = JwtClaimsSet.builder()
                 .issuer("hymdall")
                 .issuedAt(now)
