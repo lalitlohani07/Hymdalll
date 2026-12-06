@@ -4,6 +4,12 @@ package com.lalit.hymdall.entity;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 import java.util.UUID;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+import jakarta.persistence.Column;
+import jakarta.persistence.Id;
+import jakarta.persistence.GeneratedValue;
+import java.util.UUID;
 @Entity
 @Table(
     name = "users",
@@ -18,6 +24,9 @@ public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
+
+    @JdbcTypeCode(SqlTypes.BINARY)
+    @Column(columnDefinition = "BINARY(16)")
     private UUID id;
 
     @Column(nullable = false, length = 100)
