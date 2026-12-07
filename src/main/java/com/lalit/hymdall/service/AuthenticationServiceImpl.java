@@ -1,5 +1,6 @@
 package com.lalit.hymdall.service;
 
+import com.lalit.hymdall.dto.GeneratedToken;
 import com.lalit.hymdall.dto.LoginRequest;
 import com.lalit.hymdall.entity.AccountStatus;
 import com.lalit.hymdall.entity.User;
@@ -45,12 +46,13 @@ public class AuthenticationServiceImpl implements AuthenticationService {
             throw new InvalidCredentialsException("Invalid email or password");
         }
 
-        String accessToken = jwtService.generateAccessToken(user.getId());
+        GeneratedToken generatedToken =
+                jwtService.generateAccessToken(user.getId());
 
         return new LoginResponse(
-                accessToken,
+                generatedToken.token(),
                 "Bearer",
-                Instant.now().plus(15, ChronoUnit.MINUTES)
+                generatedToken.expiresAt()
         );
     }
 

@@ -21,9 +21,11 @@ import java.security.interfaces.RSAPrivateKey;
 import java.security.interfaces.RSAPublicKey;
 import java.security.spec.PKCS8EncodedKeySpec;
 import java.security.spec.X509EncodedKeySpec;
-import java.util.Base64;
-import java.util.UUID;
+import java.util.*;
 
+import org.springframework.core.convert.converter.Converter;
+import org.springframework.security.oauth2.jwt.JwtClaimNames;
+import org.springframework.security.oauth2.jwt.MappedJwtClaimSetConverter;
 import org.springframework.security.oauth2.core.OAuth2Error;
 import org.springframework.security.oauth2.core.OAuth2TokenValidator;
 import org.springframework.security.oauth2.core.OAuth2TokenValidatorResult;
@@ -33,8 +35,6 @@ import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.jwt.JwtValidators;
 import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
-import java.util.UUID;
-
 import org.springframework.security.oauth2.core.OAuth2Error;
 import org.springframework.security.oauth2.core.OAuth2TokenValidator;
 import org.springframework.security.oauth2.core.OAuth2TokenValidatorResult;
@@ -98,10 +98,27 @@ public class JwtConfig {
     public JwtDecoder jwtDecoder(RSAKey rsaKey) throws JOSEException {
 
         NimbusJwtDecoder decoder = NimbusJwtDecoder
+                 //When a token arrives, Nimbus uses this public key to verify its signature.
                 .withPublicKey(rsaKey.toRSAPublicKey())
+                //This restricts the accepted signing algorithm to RS256.
                 .signatureAlgorithm(SignatureAlgorithm.RS256)
                 .build();
 
+        Converter<Map<String, Object>, Map<String, Object>> defaultConverter =
+                MappedJwtClaimSetConverter.withDefaults(Collections.emptyMap());
+
+        decoder.setClaimSetConverter(claims -> {
+            Map<String, Object> converted =
+                    new HashMap<>(defaultConverter.convert(claims));
+
+            if (claims.get(JwtClaimNames.IAT) == null) {
+                converted.remove(JwtClaimNames.IAT);
+            }
+
+            return converted;
+        });
+        //it checks if the jwt is generated through hymdall not other software
+        // through cliams iss:hymdall
         OAuth2TokenValidator<Jwt> defaultValidator =
                 JwtValidators.createDefaultWithIssuer("hymdall");
 
@@ -109,6 +126,7 @@ public class JwtConfig {
 
             String subject = jwt.getSubject();
 
+            //check wheather subject (UUID) exists or return invalid token
             if (subject == null || subject.isBlank()) {
                 return OAuth2TokenValidatorResult.failure(
                         new OAuth2Error("invalid_token", "Missing subject", null)

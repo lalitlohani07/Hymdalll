@@ -25,5 +25,6 @@ public class SecurityConfig {
                         oauth2.jwt(Customizer.withDefaults())
                 )
                 .build();
+
     }
 }
