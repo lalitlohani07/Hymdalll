@@ -1,17 +1,18 @@
 package com.lalit.hymdall.controller;
 
-import com.lalit.hymdall.dto.LoginRequest;
-import com.lalit.hymdall.dto.LoginResponse;
-import com.lalit.hymdall.dto.UserRegistrationRequest;
-import com.lalit.hymdall.dto.UserRegistrationResponse;
+import com.lalit.hymdall.dto.*;
 import com.lalit.hymdall.entity.User;
 import com.lalit.hymdall.service.AuthenticationService;
 import com.lalit.hymdall.service.UserRegistrationService;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AnonymousAuthenticationProvider;
 import org.springframework.web.bind.annotation.*;
+
+import java.time.Duration;
 
 @RestController
 @RequestMapping("/api/v1/auth")
@@ -44,14 +45,27 @@ public class AuthController {
         );
     }
 
+
     @PostMapping("/login")
     public ResponseEntity<LoginResponse> login(
             @Valid @RequestBody LoginRequest request
     ) {
-        LoginResponse response = authenticationService.authenticate(request);
+        LoginResult result = authenticationService.authenticate(request);
 
-        return ResponseEntity.ok(response);
+        ResponseCookie refreshCookie = ResponseCookie
+                .from("hymdall_refresh", result.refreshToken())
+                .httpOnly(true)
+                .secure(true)
+                .path("/api/v1/auth")
+                .sameSite("Strict")
+                .maxAge(Duration.ofDays(7))
+                .build();
+
+        return ResponseEntity.ok()
+                .header(HttpHeaders.SET_COOKIE, refreshCookie.toString())
+                .body(result.response());
     }
+
     @GetMapping("/test")
     public ResponseEntity<String> test() {
         return ResponseEntity.ok("JWT authentication successful");
