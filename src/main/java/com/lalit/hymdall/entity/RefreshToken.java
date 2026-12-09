@@ -81,4 +81,18 @@ public class RefreshToken {
         this.replacedByTokenId = newTokenId;
         revoke(RefreshTokenRevocationReason.ROTATED);
     }
+    public UUID getId() {
+        return id;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public UUID getFamilyId() {
+        return familyId;
+    }
+    public RefreshTokenRevocationReason getRevocationReason() {
+        return revocationReason;
+    }
 }

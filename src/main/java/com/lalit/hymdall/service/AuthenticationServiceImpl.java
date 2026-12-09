@@ -1,8 +1,5 @@
 package com.lalit.hymdall.service;
-import com.lalit.hymdall.dto.GeneratedToken;
-import com.lalit.hymdall.dto.LoginRequest;
-import com.lalit.hymdall.dto.LoginResponse;
-import com.lalit.hymdall.dto.LoginResult;
+import com.lalit.hymdall.dto.*;
 import com.lalit.hymdall.entity.AccountStatus;
 import com.lalit.hymdall.entity.User;
 import com.lalit.hymdall.exception.InvalidCredentialsException;
@@ -70,5 +67,31 @@ public class AuthenticationServiceImpl implements AuthenticationService {
         );
 
         return new LoginResult(response, refreshToken);
+    }
+    @Override
+    public LoginResult refresh(String rawRefreshToken) {
+
+        if (rawRefreshToken == null || rawRefreshToken.isBlank()) {
+            throw new InvalidCredentialsException("Invalid refresh token");
+        }
+
+        RefreshTokenRotationResult rotationResult =
+                refreshTokenService.rotateRefreshToken(rawRefreshToken);
+
+        User user = rotationResult.user();
+
+        GeneratedToken generatedToken =
+                jwtService.generateAccessToken(user.getId());
+
+        LoginResponse response = new LoginResponse(
+                generatedToken.token(),
+                "Bearer",
+                generatedToken.expiresAt()
+        );
+
+        return new LoginResult(
+                response,
+                rotationResult.refreshToken()
+        );
     }
 }

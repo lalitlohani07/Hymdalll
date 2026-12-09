@@ -13,6 +13,12 @@ import org.springframework.security.authentication.AnonymousAuthenticationProvid
 import org.springframework.web.bind.annotation.*;
 
 import java.time.Duration;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.ResponseCookie;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CookieValue;
+import org.springframework.web.bind.annotation.PostMapping;
+import java.time.Duration;
 
 @RestController
 @RequestMapping("/api/v1/auth")
@@ -66,6 +72,30 @@ public class AuthController {
                 .body(result.response());
     }
 
+    @PostMapping("/refresh")
+    public ResponseEntity<LoginResponse> refresh(
+            @CookieValue(
+                    name = "hymdall_refresh",
+                    required = false
+            ) String refreshToken
+    ) {
+
+        LoginResult result =
+                authenticationService.refresh(refreshToken);
+
+        ResponseCookie cookie = ResponseCookie
+                .from("hymdall_refresh", result.refreshToken())
+                .httpOnly(true)
+                .secure(true)
+                .path("/api/v1/auth")
+                .sameSite("Strict")
+                .maxAge(Duration.ofDays(7))
+                .build();
+
+        return ResponseEntity.ok()
+                .header(HttpHeaders.SET_COOKIE, cookie.toString())
+                .body(result.response());
+    }
     @GetMapping("/test")
     public ResponseEntity<String> test() {
         return ResponseEntity.ok("JWT authentication successful");
