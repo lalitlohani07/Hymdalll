@@ -10,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AnonymousAuthenticationProvider;
+import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.Duration;
@@ -61,7 +62,7 @@ public class AuthController {
         ResponseCookie refreshCookie = ResponseCookie
                 .from("hymdall_refresh", result.refreshToken())
                 .httpOnly(true)
-                .secure(true)
+                .secure(false)
                 .path("/api/v1/auth")
                 .sameSite("Strict")
                 .maxAge(Duration.ofDays(7))
@@ -86,7 +87,7 @@ public class AuthController {
         ResponseCookie cookie = ResponseCookie
                 .from("hymdall_refresh", result.refreshToken())
                 .httpOnly(true)
-                .secure(true)
+                .secure(false)
                 .path("/api/v1/auth")
                 .sameSite("Strict")
                 .maxAge(Duration.ofDays(7))
@@ -95,6 +96,13 @@ public class AuthController {
         return ResponseEntity.ok()
                 .header(HttpHeaders.SET_COOKIE, cookie.toString())
                 .body(result.response());
+    }
+    @GetMapping("/csrf")
+    public ResponseEntity<Void> getCsrfToken(CsrfToken csrfToken) {
+
+        csrfToken.getToken();
+
+        return ResponseEntity.noContent().build();
     }
     @GetMapping("/test")
     public ResponseEntity<String> test() {
