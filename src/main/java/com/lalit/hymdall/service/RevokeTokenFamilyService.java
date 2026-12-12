@@ -24,15 +24,18 @@ public class RevokeTokenFamilyService {
 
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void revokeTokenFamily(UUID familyId) {
+        revokeTokenFamily(familyId, RefreshTokenRevocationReason.REUSE_DETECTED);
+    }
+
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public void revokeTokenFamily(UUID familyId, RefreshTokenRevocationReason reason) {
 
         List<RefreshToken> tokens =
                 refreshTokenRepository
                         .findAllByFamilyIdAndRevokedAtIsNull(familyId);
 
         for (RefreshToken token : tokens) {
-            token.revoke(
-                    RefreshTokenRevocationReason.REUSE_DETECTED
-            );
+            token.revoke(reason);
         }
     }
 }

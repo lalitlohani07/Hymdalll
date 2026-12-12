@@ -1,11 +1,13 @@
 
 package com.lalit.hymdall.service;
 
+import com.lalit.hymdall.dto.RefreshTokenRotationResult;
+import com.lalit.hymdall.entity.AccountStatus;
 import com.lalit.hymdall.entity.RefreshToken;
 import com.lalit.hymdall.entity.RefreshTokenRevocationReason;
 import com.lalit.hymdall.entity.User;
+import com.lalit.hymdall.exception.InvalidCredentialsException;
 import com.lalit.hymdall.repository.RefreshTokenRepository;
-
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,20 +18,21 @@ import java.security.SecureRandom;
 import java.time.LocalDateTime;
 import java.util.Base64;
 import java.util.HexFormat;
-import java.util.List;
 import java.util.UUID;
-import com.lalit.hymdall.dto.RefreshTokenRotationResult;
-import com.lalit.hymdall.exception.InvalidCredentialsException;
+
 @Service
 public class RefreshTokenService {
 
     private final RefreshTokenRepository refreshTokenRepository;
+    private final RevokeTokenFamilyService revokeTokenFamilyService;
     private final SecureRandom secureRandom = new SecureRandom();
 
     public RefreshTokenService(
-            RefreshTokenRepository refreshTokenRepository
+            RefreshTokenRepository refreshTokenRepository,
+            RevokeTokenFamilyService revokeTokenFamilyService
     ) {
         this.refreshTokenRepository = refreshTokenRepository;
+        this.revokeTokenFamilyService = revokeTokenFamilyService;
     }
 
     private String generateRawToken() {
@@ -82,7 +85,6 @@ public class RefreshTokenService {
     }
     @Transactional
     public RefreshTokenRotationResult rotateRefreshToken(String rawToken) {
-         final RevokeTokenFamilyService revokeTokenFamilyService = null;
         String tokenHash = hashToken(rawToken);
 
         RefreshToken oldToken = refreshTokenRepository
@@ -99,11 +101,8 @@ public class RefreshTokenService {
                     == RefreshTokenRevocationReason.ROTATED) {
 
                 revokeTokenFamilyService.revokeTokenFamily(
-                        oldToken.getFamilyId()
-                );
-
-                throw new InvalidCredentialsException(
-                        "Invalid refresh token"
+                        oldToken.getFamilyId(),
+                        RefreshTokenRevocationReason.REUSE_DETECTED
                 );
             }
 
@@ -119,6 +118,17 @@ public class RefreshTokenService {
             );
         }
 
+        User user = oldToken.getUser();
+        if (user.getStatus() != AccountStatus.ACTIVE) {
+            revokeTokenFamilyService.revokeTokenFamily(
+                    oldToken.getFamilyId(),
+                    RefreshTokenRevocationReason.ACCOUNT_DEACTIVATED
+            );
+            throw new InvalidCredentialsException(
+                    "Invalid refresh token"
+            );
+        }
+
         // Generate replacement refresh token.
         String newRawToken = generateRawToken();
         String newTokenHash = hashToken(newRawToken);
@@ -126,7 +136,7 @@ public class RefreshTokenService {
         LocalDateTime now = LocalDateTime.now();
 
         RefreshToken newToken = new RefreshToken(
-                oldToken.getUser(),
+                user,
                 newTokenHash,
                 oldToken.getFamilyId(),
                 now.plusDays(7),
@@ -139,21 +149,23 @@ public class RefreshTokenService {
         oldToken.markReplacedBy(newToken.getId());
 
         return new RefreshTokenRotationResult(
-                oldToken.getUser(),
+                user,
                 newRawToken
         );
     }
+
     @Transactional
-    public void revokeTokenFamily(UUID familyId) {
-
-        List<RefreshToken> tokens =
-                refreshTokenRepository
-                        .findAllByFamilyIdAndRevokedAtIsNull(familyId);
-
-        for (RefreshToken token : tokens) {
-            token.revoke(RefreshTokenRevocationReason.REUSE_DETECTED);
+    public void revokeFamilyByRawToken(String rawToken) {
+        if (rawToken == null || rawToken.isBlank()) {
+            return;
         }
 
+        String tokenHash = hashToken(rawToken);
+        refreshTokenRepository.findByTokenHash(tokenHash)
+                .ifPresent(token -> revokeTokenFamilyService.revokeTokenFamily(
+                        token.getFamilyId(),
+                        RefreshTokenRevocationReason.LOGOUT
+                ));
     }
 }
 

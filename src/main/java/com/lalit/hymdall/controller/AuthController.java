@@ -2,6 +2,7 @@ package com.lalit.hymdall.controller;
 
 import com.lalit.hymdall.dto.*;
 import com.lalit.hymdall.entity.User;
+import com.lalit.hymdall.security.RefreshCookieHelper;
 import com.lalit.hymdall.service.AuthenticationService;
 import com.lalit.hymdall.service.UserRegistrationService;
 import jakarta.validation.Valid;
@@ -9,30 +10,24 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.authentication.AnonymousAuthenticationProvider;
 import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.web.bind.annotation.*;
-
-import java.time.Duration;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.ResponseCookie;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.CookieValue;
-import org.springframework.web.bind.annotation.PostMapping;
-import java.time.Duration;
 
 @RestController
 @RequestMapping("/api/v1/auth")
 public class AuthController {
     private final AuthenticationService authenticationService;
     private final UserRegistrationService userRegistrationService;
+    private final RefreshCookieHelper refreshCookieHelper;
 
     public AuthController(
             UserRegistrationService userRegistrationService,
-            AuthenticationService authenticationService) {
+            AuthenticationService authenticationService,
+            RefreshCookieHelper refreshCookieHelper) {
 
         this.userRegistrationService = userRegistrationService;
         this.authenticationService = authenticationService;
+        this.refreshCookieHelper = refreshCookieHelper;
     }
 
 
@@ -59,14 +54,8 @@ public class AuthController {
     ) {
         LoginResult result = authenticationService.authenticate(request);
 
-        ResponseCookie refreshCookie = ResponseCookie
-                .from("hymdall_refresh", result.refreshToken())
-                .httpOnly(true)
-                .secure(false)
-                .path("/api/v1/auth")
-                .sameSite("Strict")
-                .maxAge(Duration.ofDays(7))
-                .build();
+        ResponseCookie refreshCookie =
+                refreshCookieHelper.createRefreshCookie(result.refreshToken());
 
         return ResponseEntity.ok()
                 .header(HttpHeaders.SET_COOKIE, refreshCookie.toString())
@@ -76,27 +65,38 @@ public class AuthController {
     @PostMapping("/refresh")
     public ResponseEntity<LoginResponse> refresh(
             @CookieValue(
-                    name = "hymdall_refresh",
+                    name = RefreshCookieHelper.REFRESH_COOKIE_NAME,
                     required = false
             ) String refreshToken
     ) {
-
         LoginResult result =
                 authenticationService.refresh(refreshToken);
 
-        ResponseCookie cookie = ResponseCookie
-                .from("hymdall_refresh", result.refreshToken())
-                .httpOnly(true)
-                .secure(false)
-                .path("/api/v1/auth")
-                .sameSite("Strict")
-                .maxAge(Duration.ofDays(7))
-                .build();
+        ResponseCookie cookie =
+                refreshCookieHelper.createRefreshCookie(result.refreshToken());
 
         return ResponseEntity.ok()
                 .header(HttpHeaders.SET_COOKIE, cookie.toString())
                 .body(result.response());
     }
+
+    @PostMapping("/logout")
+    public ResponseEntity<Void> logout(
+            @CookieValue(
+                    name = RefreshCookieHelper.REFRESH_COOKIE_NAME,
+                    required = false
+            ) String refreshToken
+    ) {
+        authenticationService.logout(refreshToken);
+
+        ResponseCookie clearedCookie =
+                refreshCookieHelper.clearRefreshCookie();
+
+        return ResponseEntity.noContent()
+                .header(HttpHeaders.SET_COOKIE, clearedCookie.toString())
+                .build();
+    }
+
     @GetMapping("/csrf")
     public ResponseEntity<Void> getCsrfToken(CsrfToken csrfToken) {
 

@@ -35,7 +35,7 @@ public class User {
     @Column(nullable = false, length = 255)
     private String email;
 
-    @Column(name = "password_hash", nullable = false, length = 255)
+    @Column(name = "password_hash",length = 255)
     private String passwordHash;
 
     @Enumerated(EnumType.STRING)
@@ -116,6 +116,11 @@ public class User {
         this.emailVerified = true;
     }
 
+    public User(String name, String email) {
+        this.name = name;
+        this.email = email;
+        this.emailVerified = true;
+    }
     public void deactivate() {
         this.status = AccountStatus.INACTIVE;
     }
