@@ -1,6 +1,7 @@
 package com.lalit.hymdall.security;
 
 import com.lalit.hymdall.dto.GeneratedToken;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.oauth2.jose.jws.SignatureAlgorithm;
 import org.springframework.security.oauth2.jwt.JwtClaimsSet;
 import org.springframework.security.oauth2.jwt.JwtEncoder;
@@ -17,10 +18,14 @@ public class JwtService {
 
     private final JwtEncoder jwtEncoder;
     private static final long ACCESS_TOKEN_DURATION_MINUTES = 15;
-    public JwtService(JwtEncoder jwtEncoder) {
+    private final String keyId;
+    public JwtService(
+            JwtEncoder jwtEncoder,
+            @Value("${hymdall.jwt.key-id}") String keyId
+    ) {
         this.jwtEncoder = jwtEncoder;
+        this.keyId = keyId;
     }
-
     public GeneratedToken generateAccessToken(UUID userId) {
 
         Instant now = Instant.now();
@@ -36,7 +41,10 @@ public class JwtService {
                 .subject(userId.toString())
                 .build();
 
-        JwsHeader header = JwsHeader.with(SignatureAlgorithm.RS256).build();
+        JwsHeader header = JwsHeader
+                .with(SignatureAlgorithm.RS256)
+                .keyId(keyId)
+                .build();
 
         String token = jwtEncoder.encode(
                 JwtEncoderParameters.from(header, claims)

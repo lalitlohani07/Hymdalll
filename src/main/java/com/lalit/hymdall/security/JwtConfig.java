@@ -2,6 +2,8 @@ package com.lalit.hymdall.security;
 
 import com.nimbusds.jose.JOSEException;
 import com.nimbusds.jose.jwk.JWKSet;
+import com.nimbusds.jose.JWSAlgorithm;
+import com.nimbusds.jose.jwk.KeyUse;
 import com.nimbusds.jose.jwk.RSAKey;
 import com.nimbusds.jose.jwk.source.ImmutableJWKSet;
 import com.nimbusds.jose.proc.SecurityContext;
@@ -52,6 +54,9 @@ public class JwtConfig {
     @Value("${hymdall.jwt.public-key}")
     private String publicKeyPath;
 
+    @Value("${hymdall.jwt.key-id}")
+    private String keyId;
+
     @Bean
     public RSAKey rsaKey() throws Exception {
 
@@ -80,6 +85,9 @@ public class JwtConfig {
 
         return new RSAKey.Builder(publicKey)
                 .privateKey(privateKey)
+                .keyID(keyId)
+                .keyUse(KeyUse.SIGNATURE)
+                .algorithm(JWSAlgorithm.RS256)
                 .build();
     }
 
