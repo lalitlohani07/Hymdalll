@@ -34,6 +34,7 @@ public class SecurityConfig {
                                 "/api/v1/auth/refresh",
                                 "/api/v1/auth/logout",
                                 "/api/v1/auth/csrf",
+                                "/api/v1/auth/authorize-login",
                                 "/oauth2/**",
                                 "/login/oauth2/**",
                                 "/.well-known/jwks.json"

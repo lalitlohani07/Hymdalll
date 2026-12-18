@@ -190,4 +190,34 @@ class RefreshTokenServiceTest {
 
         verify(revokeTokenFamilyService).revokeTokenFamily(familyId, RefreshTokenRevocationReason.LOGOUT);
     }
+
+    @Test
+    void logoutRevokesOnlyMatchingFamilyAndMakesItsRefreshTokensUnusable() throws Exception {
+        User user = new User("Alice", "alice@example.com", "hash");
+        UUID familyId = UUID.randomUUID();
+        UUID independentFamilyId = UUID.randomUUID();
+        String rawCurrent = "logout-current-token";
+        RefreshToken current = new RefreshToken(user, sha256(rawCurrent), familyId,
+                LocalDateTime.now().plusDays(7), LocalDateTime.now());
+        RefreshToken rotated = new RefreshToken(user, sha256("logout-rotated-token"), familyId,
+                LocalDateTime.now().plusDays(7), LocalDateTime.now());
+        RefreshToken otherSession = new RefreshToken(user, sha256("other-session-token"), independentFamilyId,
+                LocalDateTime.now().plusDays(7), LocalDateTime.now());
+        when(refreshTokenRepository.findByTokenHash(sha256(rawCurrent))).thenReturn(Optional.of(current));
+        when(refreshTokenRepository.findAllByFamilyIdAndRevokedAtIsNull(familyId))
+                .thenReturn(java.util.List.of(current, rotated));
+        when(refreshTokenRepository.findByTokenHashForUpdate(sha256(rawCurrent)))
+                .thenReturn(Optional.of(current));
+        refreshTokenService = new RefreshTokenService(refreshTokenRepository,
+                new RevokeTokenFamilyService(refreshTokenRepository));
+
+        refreshTokenService.revokeFamilyByRawToken(rawCurrent);
+
+        assertThat(current.isRevoked()).isTrue();
+        assertThat(rotated.isRevoked()).isTrue();
+        assertThat(otherSession.isRevoked()).isFalse();
+        assertThat(current.getRevocationReason()).isEqualTo(RefreshTokenRevocationReason.LOGOUT);
+        assertThatThrownBy(() -> refreshTokenService.rotateRefreshToken(rawCurrent))
+                .isInstanceOf(InvalidCredentialsException.class);
+    }
 }

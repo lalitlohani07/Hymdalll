@@ -6,11 +6,15 @@ import com.lalit.hymdall.security.RefreshCookieHelper;
 import com.lalit.hymdall.service.AuthenticationService;
 import com.lalit.hymdall.service.UserRegistrationService;
 import jakarta.validation.Valid;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.web.csrf.CsrfToken;
+import org.springframework.security.web.authentication.logout.SecurityContextLogoutHandler;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -85,9 +89,13 @@ public class AuthController {
             @CookieValue(
                     name = RefreshCookieHelper.REFRESH_COOKIE_NAME,
                     required = false
-            ) String refreshToken
+            ) String refreshToken,
+            HttpServletRequest request,
+            HttpServletResponse response
     ) {
         authenticationService.logout(refreshToken);
+        new SecurityContextLogoutHandler().logout(
+                request, response, SecurityContextHolder.getContext().getAuthentication());
 
         ResponseCookie clearedCookie =
                 refreshCookieHelper.clearRefreshCookie();

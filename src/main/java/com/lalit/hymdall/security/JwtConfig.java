@@ -103,7 +103,9 @@ public class JwtConfig {
 
 
     @Bean
-    public JwtDecoder jwtDecoder(RSAKey rsaKey) throws JOSEException {
+    public JwtDecoder jwtDecoder(
+            RSAKey rsaKey,
+            @Value("${hymdall.oauth.issuer:http://localhost:8080}") String authorizationServerIssuer) throws JOSEException {
 
         NimbusJwtDecoder decoder = NimbusJwtDecoder
                  //When a token arrives, Nimbus uses this public key to verify its signature.
@@ -127,8 +129,16 @@ public class JwtConfig {
         });
         //it checks if the jwt is generated through hymdall not other software
         // through cliams iss:hymdall
-        OAuth2TokenValidator<Jwt> defaultValidator =
-                JwtValidators.createDefaultWithIssuer("hymdall");
+        OAuth2TokenValidator<Jwt> defaultValidator = JwtValidators.createDefault();
+        OAuth2TokenValidator<Jwt> issuerValidator = jwt -> {
+            String issuer = jwt.getClaimAsString(JwtClaimNames.ISS);
+            if ("hymdall".equals(issuer)
+                    || (authorizationServerIssuer.equals(issuer) && jwt.getAudience().contains("hymdall"))) {
+                return OAuth2TokenValidatorResult.success();
+            }
+            return OAuth2TokenValidatorResult.failure(
+                    new OAuth2Error("invalid_token", "Invalid issuer", null));
+        };
 
         OAuth2TokenValidator<Jwt> customValidator = jwt -> {
 
@@ -161,11 +171,17 @@ public class JwtConfig {
         decoder.setJwtValidator(
                 new DelegatingOAuth2TokenValidator<>(
                         defaultValidator,
+                        issuerValidator,
                         customValidator
                 )
         );
 
         return decoder;
+    }
+
+    /** Keeps direct configuration tests and existing callers on the legacy issuer. */
+    public JwtDecoder jwtDecoder(RSAKey rsaKey) throws JOSEException {
+        return jwtDecoder(rsaKey, "hymdall");
     }
 
 }

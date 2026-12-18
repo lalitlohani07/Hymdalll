@@ -1,0 +1,1643 @@
+#
+# A fatal error has been detected by the Java Runtime Environment:
+#
+#  SIGSEGV (0xb) at pc=0x00007fa350dfb9b4, pid=161688, tid=161689
+#
+# JRE version: OpenJDK Runtime Environment (21.0.13.1+2) (build 21.0.13.1+2)
+# Java VM: OpenJDK 64-Bit Server VM (21.0.13.1+2, mixed mode, sharing, tiered, compressed oops, compressed class ptrs, g1 gc, linux-amd64)
+# Problematic frame:
+# V  [libjvm.so+0x7fb9b4]  JVM_ArrayCopy+0xa4
+#
+# Core dump will be written. Default location: Determined by the following: "/usr/lib/systemd/systemd-coredump %P %u %g %s %t %c %h %d %F %I" (alternatively, falling back to /home/lalit/Projects/Hymdalll/core.161688)
+#
+# If you would like to submit a bug report, please visit:
+#   https://bugreport.java.com/bugreport/crash.jsp
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: /home/lalit/Projects/Hymdalll/target/surefire/surefirebooter-20261216215402572_3.jar /home/lalit/Projects/Hymdalll/target/surefire 2026-12-16T21-54-02_484-jvmRun1 surefire-20261216215402572_1tmp surefire_0-20261216215402572_2tmp
+
+Host: Intel(R) Core(TM) i7-10510U CPU @ 1.80GHz, 8 cores, 15G, Arch Linux
+Time: Wed Dec 16 21:54:04 2026 IST elapsed time: 1.766119 seconds (0d 0h 0m 1s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x00007fa34c019e80):  JavaThread "main"             [_thread_in_vm, id=161689, stack(0x00007fa351b00000,0x00007fa351c00000) (1024K)]
+
+Stack: [0x00007fa351b00000,0x00007fa351c00000],  sp=0x00007fa351bfa770,  free space=1001k
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [libjvm.so+0x7fb9b4]  JVM_ArrayCopy+0xa4
+J 10  java.lang.System.arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V java.base@21.0.13.1 (0 bytes) @ 0x00007fa33bec9823 [0x00007fa33bec9720+0x0000000000000103]
+j  sun.nio.fs.UnixPath.getFileName()Lsun/nio/fs/UnixPath;+73 java.base@21.0.13.1
+j  sun.nio.fs.UnixPath.getFileName()Ljava/nio/file/Path;+1 java.base@21.0.13.1
+j  org.springframework.core.io.FileSystemResource.getFilename()Ljava/lang/String;+21
+j  org.springframework.context.annotation.ClassPathScanningCandidateComponentProvider.scanCandidateComponents(Ljava/lang/String;)Ljava/util/Set;+85
+j  org.springframework.context.annotation.ClassPathScanningCandidateComponentProvider.findCandidateComponents(Ljava/lang/String;)Ljava/util/Set;+52
+j  org.springframework.context.annotation.ClassPathBeanDefinitionScanner.doScan([Ljava/lang/String;)Ljava/util/Set;+39
+j  org.springframework.context.annotation.ComponentScanAnnotationParser.parse(Lorg/springframework/core/annotation/AnnotationAttributes;Ljava/lang/String;)Ljava/util/Set;+508
+j  org.springframework.context.annotation.ConfigurationClassParser.doProcessConfigurationClass(Lorg/springframework/context/annotation/ConfigurationClass;Lorg/springframework/context/annotation/ConfigurationClassParser$SourceClass;Ljava/util/function/Predicate;)Lorg/springframework/context/annotation/ConfigurationClassParser$SourceClass;+271
+j  org.springframework.context.annotation.ConfigurationClassParser.processConfigurationClass(Lorg/springframework/context/annotation/ConfigurationClass;Ljava/util/function/Predicate;)V+151
+j  org.springframework.context.annotation.ConfigurationClassParser.parse(Lorg/springframework/beans/factory/annotation/AnnotatedBeanDefinition;Ljava/lang/String;)Lorg/springframework/context/annotation/ConfigurationClass;+24
+j  org.springframework.context.annotation.ConfigurationClassParser.parse(Ljava/util/Set;)V+54
+j  org.springframework.context.annotation.ConfigurationClassPostProcessor.processConfigBeanDefinitions(Lorg/springframework/beans/factory/support/BeanDefinitionRegistry;)V+348
+j  org.springframework.context.annotation.ConfigurationClassPostProcessor.postProcessBeanDefinitionRegistry(Lorg/springframework/beans/factory/support/BeanDefinitionRegistry;)V+87
+j  org.springframework.context.support.PostProcessorRegistrationDelegate.invokeBeanDefinitionRegistryPostProcessors(Ljava/util/Collection;Lorg/springframework/beans/factory/support/BeanDefinitionRegistry;Lorg/springframework/core/metrics/ApplicationStartup;)V+59
+j  org.springframework.context.support.PostProcessorRegistrationDelegate.invokeBeanFactoryPostProcessors(Lorg/springframework/beans/factory/config/ConfigurableListableBeanFactory;Ljava/util/List;)V+238
+j  org.springframework.context.support.AbstractApplicationContext.invokeBeanFactoryPostProcessors(Lorg/springframework/beans/factory/config/ConfigurableListableBeanFactory;)V+5
+j  org.springframework.context.support.AbstractApplicationContext.refresh()V+62
+j  org.springframework.boot.SpringApplication.refresh(Lorg/springframework/context/ConfigurableApplicationContext;)V+1
+j  org.springframework.boot.SpringApplication.refreshContext(Lorg/springframework/context/ConfigurableApplicationContext;)V+19
+j  org.springframework.boot.SpringApplication.run([Ljava/lang/String;)Lorg/springframework/context/ConfigurableApplicationContext;+113
+j  org.springframework.boot.test.context.SpringBootContextLoader.lambda$loadContext$2(Lorg/springframework/boot/SpringApplication;[Ljava/lang/String;)Ljava/lang/Object;+2
+j  org.springframework.boot.test.context.SpringBootContextLoader$$Lambda+0x00007fa2d82195d8.getWithException()Ljava/lang/Object;+8
+j  org.springframework.util.function.ThrowingSupplier.get(Ljava/util/function/BiFunction;)Ljava/lang/Object;+1
+j  org.springframework.util.function.ThrowingSupplier.get()Ljava/lang/Object;+6
+j  org.springframework.boot.SpringApplication.withHook(Lorg/springframework/boot/SpringApplicationHook;Lorg/springframework/util/function/ThrowingSupplier;)Ljava/lang/Object;+8
+j  org.springframework.boot.test.context.SpringBootContextLoader$ContextLoaderHook.run(Lorg/springframework/util/function/ThrowingSupplier;)Lorg/springframework/context/ApplicationContext;+2
+j  org.springframework.boot.test.context.SpringBootContextLoader.loadContext(Lorg/springframework/test/context/MergedContextConfiguration;Lorg/springframework/boot/test/context/SpringBootContextLoader$Mode;Lorg/springframework/context/ApplicationContextInitializer;Lorg/springframework/aot/hint/RuntimeHints;)Lorg/springframework/context/ApplicationContext;+129
+j  org.springframework.boot.test.context.SpringBootContextLoader.loadContext(Lorg/springframework/test/context/MergedContextConfiguration;)Lorg/springframework/context/ApplicationContext;+7
+j  org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate.loadContextInternal(Lorg/springframework/test/context/MergedContextConfiguration;)Lorg/springframework/context/ApplicationContext;+20
+j  org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate.lambda$loadContext$0(Lorg/springframework/test/context/MergedContextConfiguration;)Lorg/springframework/context/ApplicationContext;+23
+j  org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate$$Lambda+0x00007fa2d820c200.loadContext(Lorg/springframework/test/context/MergedContextConfiguration;)Lorg/springframework/context/ApplicationContext;+5
+j  org.springframework.test.context.cache.DefaultContextCache.put(Lorg/springframework/test/context/MergedContextConfiguration;Lorg/springframework/test/context/cache/ContextCache$LoadFunction;)Lorg/springframework/context/ApplicationContext;+23
+j  org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate.loadContext(Lorg/springframework/test/context/MergedContextConfiguration;)Lorg/springframework/context/ApplicationContext;+150
+j  org.springframework.test.context.support.DefaultTestContext.getApplicationContext()Lorg/springframework/context/ApplicationContext;+8
+j  org.springframework.test.context.web.ServletTestExecutionListener.setUpRequestContextIfNecessary(Lorg/springframework/test/context/TestContext;)V+18
+j  org.springframework.test.context.web.ServletTestExecutionListener.prepareTestInstance(Lorg/springframework/test/context/TestContext;)V+2
+j  org.springframework.test.context.TestContextManager.prepareTestInstance(Ljava/lang/Object;)V+74
+j  org.springframework.test.context.junit.jupiter.SpringExtension.postProcessTestInstance(Ljava/lang/Object;Lorg/junit/jupiter/api/extension/ExtensionContext;)V+31
+j  org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$invokeTestInstancePostProcessors$1(Lorg/junit/jupiter/api/extension/TestInstancePostProcessor;Ljava/lang/Object;Lorg/junit/jupiter/engine/execution/ExtensionContextSupplier;)V+9
+j  org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor$$Lambda+0x00007fa2d82028a8.execute()V+12
+j  org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.executeAndMaskThrowable(Lorg/junit/jupiter/api/function/Executable;)V+1
+j  org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$invokeTestInstancePostProcessors$0(Ljava/lang/Object;Lorg/junit/jupiter/engine/execution/ExtensionContextSupplier;Lorg/junit/jupiter/api/extension/TestInstancePostProcessor;)V+9
+j  org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor$$Lambda+0x00007fa2d8202470.accept(Ljava/lang/Object;)V+16
+j  java.util.stream.ForEachOps$ForEachOp$OfRef.accept(Ljava/lang/Object;)V+5 java.base@21.0.13.1
+J 1581 c1 java.util.stream.ReferencePipeline$3$1.accept(Ljava/lang/Object;)V java.base@21.0.13.1 (23 bytes) @ 0x00007fa3346c839c [0x00007fa3346c81c0+0x00000000000001dc]
+J 1361 c1 java.util.stream.ReferencePipeline$2$1.accept(Ljava/lang/Object;)V java.base@21.0.13.1 (27 bytes) @ 0x00007fa334666f5c [0x00007fa334666d40+0x000000000000021c]
+J 1581 c1 java.util.stream.ReferencePipeline$3$1.accept(Ljava/lang/Object;)V java.base@21.0.13.1 (23 bytes) @ 0x00007fa3346c839c [0x00007fa3346c81c0+0x00000000000001dc]
+J 1748 c1 java.util.ArrayList$ArrayListSpliterator.forEachRemaining(Ljava/util/function/Consumer;)V java.base@21.0.13.1 (127 bytes) @ 0x00007fa334725274 [0x00007fa334725000+0x0000000000000274]
+J 1594 c1 java.util.stream.AbstractPipeline.copyInto(Ljava/util/stream/Sink;Ljava/util/Spliterator;)V java.base@21.0.13.1 (54 bytes) @ 0x00007fa3346ce1a4 [0x00007fa3346cddc0+0x00000000000003e4]
+J 1592 c1 java.util.stream.AbstractPipeline.wrapAndCopyInto(Ljava/util/stream/Sink;Ljava/util/Spliterator;)Ljava/util/stream/Sink; java.base@21.0.13.1 (18 bytes) @ 0x00007fa3346ccebc [0x00007fa3346ccc80+0x000000000000023c]
+j  java.util.stream.ForEachOps$ForEachOp.evaluateSequential(Ljava/util/stream/PipelineHelper;Ljava/util/Spliterator;)Ljava/lang/Void;+3 java.base@21.0.13.1
+j  java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(Ljava/util/stream/PipelineHelper;Ljava/util/Spliterator;)Ljava/lang/Object;+3 java.base@21.0.13.1
+J 1610 c1 java.util.stream.AbstractPipeline.evaluate(Ljava/util/stream/TerminalOp;)Ljava/lang/Object; java.base@21.0.13.1 (94 bytes) @ 0x00007fa3346d4fcc [0x00007fa3346d4b40+0x000000000000048c]
+j  java.util.stream.ReferencePipeline.forEach(Ljava/util/function/Consumer;)V+6 java.base@21.0.13.1
+j  org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.invokeTestInstancePostProcessors(Ljava/lang/Object;Lorg/junit/jupiter/engine/extension/ExtensionRegistry;Lorg/junit/jupiter/engine/execution/ExtensionContextSupplier;)V+17
+j  org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$instantiateAndPostProcessTestInstance$0(Lorg/junit/jupiter/api/extension/TestInstances;Lorg/junit/jupiter/engine/extension/ExtensionRegistry;Lorg/junit/jupiter/engine/execution/ExtensionContextSupplier;Lorg/junit/jupiter/engine/execution/JupiterEngineExecutionContext;)V+9
+j  org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor$$Lambda+0x00007fa2d8202248.execute()V+20
+j  org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(Lorg/junit/platform/engine/support/hierarchical/ThrowableCollector$Executable;)V+1
+j  org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.instantiateAndPostProcessTestInstance(Lorg/junit/jupiter/engine/execution/JupiterEngineExecutionContext;Lorg/junit/jupiter/engine/descriptor/ClassExtensionContext;Lorg/junit/jupiter/engine/extension/ExtensionRegistry;Lorg/junit/jupiter/engine/execution/JupiterEngineExecutionContext;)Lorg/junit/jupiter/api/extension/TestInstances;+45
+j  org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$testInstancesProvider$1(Lorg/junit/jupiter/engine/execution/JupiterEngineExecutionContext;Lorg/junit/jupiter/engine/descriptor/ClassExtensionContext;Lorg/junit/jupiter/engine/extension/ExtensionRegistry;Lorg/junit/jupiter/engine/execution/JupiterEngineExecutionContext;)Lorg/junit/jupiter/api/extension/TestInstances;+6
+j  org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor$$Lambda+0x00007fa2d8205418.get()Ljava/lang/Object;+20
+j  java.util.Optional.orElseGet(Ljava/util/function/Supplier;)Ljava/lang/Object;+15 java.base@21.0.13.1
+j  org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$testInstancesProvider$0(Lorg/junit/jupiter/engine/descriptor/ClassExtensionContext;Lorg/junit/jupiter/engine/execution/JupiterEngineExecutionContext;Lorg/junit/jupiter/engine/extension/ExtensionRegistry;Lorg/junit/jupiter/engine/execution/JupiterEngineExecutionContext;)Lorg/junit/jupiter/api/extension/TestInstances;+15
+j  org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor$$Lambda+0x00007fa2d814a7a8.getTestInstances(Lorg/junit/jupiter/engine/extension/ExtensionRegistry;Lorg/junit/jupiter/engine/execution/JupiterEngineExecutionContext;)Lorg/junit/jupiter/api/extension/TestInstances;+14
+j  org.junit.jupiter.engine.execution.TestInstancesProvider.getTestInstances(Lorg/junit/jupiter/engine/execution/JupiterEngineExecutionContext;)Lorg/junit/jupiter/api/extension/TestInstances;+6
+j  org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$prepare$0(Lorg/junit/jupiter/engine/execution/JupiterEngineExecutionContext;Lorg/junit/jupiter/engine/descriptor/MethodExtensionContext;)V+5
+j  org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor$$Lambda+0x00007fa2d82051f0.execute()V+12
+j  org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(Lorg/junit/platform/engine/support/hierarchical/ThrowableCollector$Executable;)V+1
+j  org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.prepare(Lorg/junit/jupiter/engine/execution/JupiterEngineExecutionContext;)Lorg/junit/jupiter/engine/execution/JupiterEngineExecutionContext;+71
+j  org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.prepare(Lorg/junit/platform/engine/support/hierarchical/EngineExecutionContext;)Lorg/junit/platform/engine/support/hierarchical/EngineExecutionContext;+5
+j  org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$prepare$0()V+15
+j  org.junit.platform.engine.support.hierarchical.NodeTestTask$$Lambda+0x00007fa2d8129ec0.execute()V+4
+j  org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(Lorg/junit/platform/engine/support/hierarchical/ThrowableCollector$Executable;)V+1
+j  org.junit.platform.engine.support.hierarchical.NodeTestTask.prepare()V+10
+j  org.junit.platform.engine.support.hierarchical.NodeTestTask.execute()V+32
+j  org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService$$Lambda+0x00007fa2d81329f0.accept(Ljava/lang/Object;)V+4
+J 2283 c1 java.util.ArrayList.forEach(Ljava/util/function/Consumer;)V java.base@21.0.13.1 (74 bytes) @ 0x00007fa33481e0d4 [0x00007fa33481dea0+0x0000000000000234]
+j  org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(Ljava/util/List;)V+6
+j  org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(Lorg/junit/platform/engine/support/hierarchical/ThrowableCollector;)V+115
+j  org.junit.platform.engine.support.hierarchical.NodeTestTask$$Lambda+0x00007fa2d8131ed8.execute()V+8
+j  org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(Lorg/junit/platform/engine/support/hierarchical/ThrowableCollector$Executable;)V+1
+j  org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(Lorg/junit/platform/engine/support/hierarchical/ThrowableCollector;Lorg/junit/platform/engine/support/hierarchical/EngineExecutionContext;)V+13
+j  org.junit.platform.engine.support.hierarchical.NodeTestTask$$Lambda+0x00007fa2d8131cb0.invoke(Lorg/junit/platform/engine/support/hierarchical/EngineExecutionContext;)V+9
+j  org.junit.platform.engine.support.hierarchical.Node.around(Lorg/junit/platform/engine/support/hierarchical/EngineExecutionContext;Lorg/junit/platform/engine/support/hierarchical/Node$Invocation;)V+2
+j  org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(Lorg/junit/platform/engine/support/hierarchical/ThrowableCollector;)V+15
+j  org.junit.platform.engine.support.hierarchical.NodeTestTask$$Lambda+0x00007fa2d8131888.execute()V+8
+j  org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(Lorg/junit/platform/engine/support/hierarchical/ThrowableCollector$Executable;)V+1
+j  org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively()V+34
+j  org.junit.platform.engine.support.hierarchical.NodeTestTask.execute()V+79
+j  org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService$$Lambda+0x00007fa2d81329f0.accept(Ljava/lang/Object;)V+4
+j  java.util.ArrayList.forEach(Ljava/util/function/Consumer;)V+46 java.base@21.0.13.1
+j  org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(Ljava/util/List;)V+6
+j  org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(Lorg/junit/platform/engine/support/hierarchical/ThrowableCollector;)V+115
+j  org.junit.platform.engine.support.hierarchical.NodeTestTask$$Lambda+0x00007fa2d8131ed8.execute()V+8
+j  org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(Lorg/junit/platform/engine/support/hierarchical/ThrowableCollector$Executable;)V+1
+j  org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(Lorg/junit/platform/engine/support/hierarchical/ThrowableCollector;Lorg/junit/platform/engine/support/hierarchical/EngineExecutionContext;)V+13
+j  org.junit.platform.engine.support.hierarchical.NodeTestTask$$Lambda+0x00007fa2d8131cb0.invoke(Lorg/junit/platform/engine/support/hierarchical/EngineExecutionContext;)V+9
+j  org.junit.platform.engine.support.hierarchical.Node.around(Lorg/junit/platform/engine/support/hierarchical/EngineExecutionContext;Lorg/junit/platform/engine/support/hierarchical/Node$Invocation;)V+2
+...<more frames>...
+Java frames: (J=compiled Java code, j=interpreted, Vv=VM code)
+J 10  java.lang.System.arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V java.base@21.0.13.1 (0 bytes) @ 0x00007fa33bec97a8 [0x00007fa33bec9720+0x0000000000000088]
+j  sun.nio.fs.UnixPath.getFileName()Lsun/nio/fs/UnixPath;+73 java.base@21.0.13.1
+j  sun.nio.fs.UnixPath.getFileName()Ljava/nio/file/Path;+1 java.base@21.0.13.1
+j  org.springframework.core.io.FileSystemResource.getFilename()Ljava/lang/String;+21
+j  org.springframework.context.annotation.ClassPathScanningCandidateComponentProvider.scanCandidateComponents(Ljava/lang/String;)Ljava/util/Set;+85
+j  org.springframework.context.annotation.ClassPathScanningCandidateComponentProvider.findCandidateComponents(Ljava/lang/String;)Ljava/util/Set;+52
+j  org.springframework.context.annotation.ClassPathBeanDefinitionScanner.doScan([Ljava/lang/String;)Ljava/util/Set;+39
+j  org.springframework.context.annotation.ComponentScanAnnotationParser.parse(Lorg/springframework/core/annotation/AnnotationAttributes;Ljava/lang/String;)Ljava/util/Set;+508
+j  org.springframework.context.annotation.ConfigurationClassParser.doProcessConfigurationClass(Lorg/springframework/context/annotation/ConfigurationClass;Lorg/springframework/context/annotation/ConfigurationClassParser$SourceClass;Ljava/util/function/Predicate;)Lorg/springframework/context/annotation/ConfigurationClassParser$SourceClass;+271
+j  org.springframework.context.annotation.ConfigurationClassParser.processConfigurationClass(Lorg/springframework/context/annotation/ConfigurationClass;Ljava/util/function/Predicate;)V+151
+j  org.springframework.context.annotation.ConfigurationClassParser.parse(Lorg/springframework/beans/factory/annotation/AnnotatedBeanDefinition;Ljava/lang/String;)Lorg/springframework/context/annotation/ConfigurationClass;+24
+j  org.springframework.context.annotation.ConfigurationClassParser.parse(Ljava/util/Set;)V+54
+j  org.springframework.context.annotation.ConfigurationClassPostProcessor.processConfigBeanDefinitions(Lorg/springframework/beans/factory/support/BeanDefinitionRegistry;)V+348
+j  org.springframework.context.annotation.ConfigurationClassPostProcessor.postProcessBeanDefinitionRegistry(Lorg/springframework/beans/factory/support/BeanDefinitionRegistry;)V+87
+j  org.springframework.context.support.PostProcessorRegistrationDelegate.invokeBeanDefinitionRegistryPostProcessors(Ljava/util/Collection;Lorg/springframework/beans/factory/support/BeanDefinitionRegistry;Lorg/springframework/core/metrics/ApplicationStartup;)V+59
+j  org.springframework.context.support.PostProcessorRegistrationDelegate.invokeBeanFactoryPostProcessors(Lorg/springframework/beans/factory/config/ConfigurableListableBeanFactory;Ljava/util/List;)V+238
+j  org.springframework.context.support.AbstractApplicationContext.invokeBeanFactoryPostProcessors(Lorg/springframework/beans/factory/config/ConfigurableListableBeanFactory;)V+5
+j  org.springframework.context.support.AbstractApplicationContext.refresh()V+62
+j  org.springframework.boot.SpringApplication.refresh(Lorg/springframework/context/ConfigurableApplicationContext;)V+1
+j  org.springframework.boot.SpringApplication.refreshContext(Lorg/springframework/context/ConfigurableApplicationContext;)V+19
+j  org.springframework.boot.SpringApplication.run([Ljava/lang/String;)Lorg/springframework/context/ConfigurableApplicationContext;+113
+j  org.springframework.boot.test.context.SpringBootContextLoader.lambda$loadContext$2(Lorg/springframework/boot/SpringApplication;[Ljava/lang/String;)Ljava/lang/Object;+2
+j  org.springframework.boot.test.context.SpringBootContextLoader$$Lambda+0x00007fa2d82195d8.getWithException()Ljava/lang/Object;+8
+j  org.springframework.util.function.ThrowingSupplier.get(Ljava/util/function/BiFunction;)Ljava/lang/Object;+1
+j  org.springframework.util.function.ThrowingSupplier.get()Ljava/lang/Object;+6
+j  org.springframework.boot.SpringApplication.withHook(Lorg/springframework/boot/SpringApplicationHook;Lorg/springframework/util/function/ThrowingSupplier;)Ljava/lang/Object;+8
+j  org.springframework.boot.test.context.SpringBootContextLoader$ContextLoaderHook.run(Lorg/springframework/util/function/ThrowingSupplier;)Lorg/springframework/context/ApplicationContext;+2
+j  org.springframework.boot.test.context.SpringBootContextLoader.loadContext(Lorg/springframework/test/context/MergedContextConfiguration;Lorg/springframework/boot/test/context/SpringBootContextLoader$Mode;Lorg/springframework/context/ApplicationContextInitializer;Lorg/springframework/aot/hint/RuntimeHints;)Lorg/springframework/context/ApplicationContext;+129
+j  org.springframework.boot.test.context.SpringBootContextLoader.loadContext(Lorg/springframework/test/context/MergedContextConfiguration;)Lorg/springframework/context/ApplicationContext;+7
+j  org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate.loadContextInternal(Lorg/springframework/test/context/MergedContextConfiguration;)Lorg/springframework/context/ApplicationContext;+20
+j  org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate.lambda$loadContext$0(Lorg/springframework/test/context/MergedContextConfiguration;)Lorg/springframework/context/ApplicationContext;+23
+j  org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate$$Lambda+0x00007fa2d820c200.loadContext(Lorg/springframework/test/context/MergedContextConfiguration;)Lorg/springframework/context/ApplicationContext;+5
+j  org.springframework.test.context.cache.DefaultContextCache.put(Lorg/springframework/test/context/MergedContextConfiguration;Lorg/springframework/test/context/cache/ContextCache$LoadFunction;)Lorg/springframework/context/ApplicationContext;+23
+j  org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate.loadContext(Lorg/springframework/test/context/MergedContextConfiguration;)Lorg/springframework/context/ApplicationContext;+150
+j  org.springframework.test.context.support.DefaultTestContext.getApplicationContext()Lorg/springframework/context/ApplicationContext;+8
+j  org.springframework.test.context.web.ServletTestExecutionListener.setUpRequestContextIfNecessary(Lorg/springframework/test/context/TestContext;)V+18
+j  org.springframework.test.context.web.ServletTestExecutionListener.prepareTestInstance(Lorg/springframework/test/context/TestContext;)V+2
+j  org.springframework.test.context.TestContextManager.prepareTestInstance(Ljava/lang/Object;)V+74
+j  org.springframework.test.context.junit.jupiter.SpringExtension.postProcessTestInstance(Ljava/lang/Object;Lorg/junit/jupiter/api/extension/ExtensionContext;)V+31
+j  org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$invokeTestInstancePostProcessors$1(Lorg/junit/jupiter/api/extension/TestInstancePostProcessor;Ljava/lang/Object;Lorg/junit/jupiter/engine/execution/ExtensionContextSupplier;)V+9
+j  org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor$$Lambda+0x00007fa2d82028a8.execute()V+12
+j  org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.executeAndMaskThrowable(Lorg/junit/jupiter/api/function/Executable;)V+1
+j  org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$invokeTestInstancePostProcessors$0(Ljava/lang/Object;Lorg/junit/jupiter/engine/execution/ExtensionContextSupplier;Lorg/junit/jupiter/api/extension/TestInstancePostProcessor;)V+9
+j  org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor$$Lambda+0x00007fa2d8202470.accept(Ljava/lang/Object;)V+16
+j  java.util.stream.ForEachOps$ForEachOp$OfRef.accept(Ljava/lang/Object;)V+5 java.base@21.0.13.1
+J 1581 c1 java.util.stream.ReferencePipeline$3$1.accept(Ljava/lang/Object;)V java.base@21.0.13.1 (23 bytes) @ 0x00007fa3346c839c [0x00007fa3346c81c0+0x00000000000001dc]
+J 1361 c1 java.util.stream.ReferencePipeline$2$1.accept(Ljava/lang/Object;)V java.base@21.0.13.1 (27 bytes) @ 0x00007fa334666f5c [0x00007fa334666d40+0x000000000000021c]
+J 1581 c1 java.util.stream.ReferencePipeline$3$1.accept(Ljava/lang/Object;)V java.base@21.0.13.1 (23 bytes) @ 0x00007fa3346c839c [0x00007fa3346c81c0+0x00000000000001dc]
+J 1748 c1 java.util.ArrayList$ArrayListSpliterator.forEachRemaining(Ljava/util/function/Consumer;)V java.base@21.0.13.1 (127 bytes) @ 0x00007fa334725274 [0x00007fa334725000+0x0000000000000274]
+J 1594 c1 java.util.stream.AbstractPipeline.copyInto(Ljava/util/stream/Sink;Ljava/util/Spliterator;)V java.base@21.0.13.1 (54 bytes) @ 0x00007fa3346ce1a4 [0x00007fa3346cddc0+0x00000000000003e4]
+J 1592 c1 java.util.stream.AbstractPipeline.wrapAndCopyInto(Ljava/util/stream/Sink;Ljava/util/Spliterator;)Ljava/util/stream/Sink; java.base@21.0.13.1 (18 bytes) @ 0x00007fa3346ccebc [0x00007fa3346ccc80+0x000000000000023c]
+j  java.util.stream.ForEachOps$ForEachOp.evaluateSequential(Ljava/util/stream/PipelineHelper;Ljava/util/Spliterator;)Ljava/lang/Void;+3 java.base@21.0.13.1
+j  java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(Ljava/util/stream/PipelineHelper;Ljava/util/Spliterator;)Ljava/lang/Object;+3 java.base@21.0.13.1
+J 1610 c1 java.util.stream.AbstractPipeline.evaluate(Ljava/util/stream/TerminalOp;)Ljava/lang/Object; java.base@21.0.13.1 (94 bytes) @ 0x00007fa3346d4fcc [0x00007fa3346d4b40+0x000000000000048c]
+j  java.util.stream.ReferencePipeline.forEach(Ljava/util/function/Consumer;)V+6 java.base@21.0.13.1
+j  org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.invokeTestInstancePostProcessors(Ljava/lang/Object;Lorg/junit/jupiter/engine/extension/ExtensionRegistry;Lorg/junit/jupiter/engine/execution/ExtensionContextSupplier;)V+17
+j  org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$instantiateAndPostProcessTestInstance$0(Lorg/junit/jupiter/api/extension/TestInstances;Lorg/junit/jupiter/engine/extension/ExtensionRegistry;Lorg/junit/jupiter/engine/execution/ExtensionContextSupplier;Lorg/junit/jupiter/engine/execution/JupiterEngineExecutionContext;)V+9
+j  org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor$$Lambda+0x00007fa2d8202248.execute()V+20
+j  org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(Lorg/junit/platform/engine/support/hierarchical/ThrowableCollector$Executable;)V+1
+j  org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.instantiateAndPostProcessTestInstance(Lorg/junit/jupiter/engine/execution/JupiterEngineExecutionContext;Lorg/junit/jupiter/engine/descriptor/ClassExtensionContext;Lorg/junit/jupiter/engine/extension/ExtensionRegistry;Lorg/junit/jupiter/engine/execution/JupiterEngineExecutionContext;)Lorg/junit/jupiter/api/extension/TestInstances;+45
+j  org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$testInstancesProvider$1(Lorg/junit/jupiter/engine/execution/JupiterEngineExecutionContext;Lorg/junit/jupiter/engine/descriptor/ClassExtensionContext;Lorg/junit/jupiter/engine/extension/ExtensionRegistry;Lorg/junit/jupiter/engine/execution/JupiterEngineExecutionContext;)Lorg/junit/jupiter/api/extension/TestInstances;+6
+j  org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor$$Lambda+0x00007fa2d8205418.get()Ljava/lang/Object;+20
+j  java.util.Optional.orElseGet(Ljava/util/function/Supplier;)Ljava/lang/Object;+15 java.base@21.0.13.1
+j  org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$testInstancesProvider$0(Lorg/junit/jupiter/engine/descriptor/ClassExtensionContext;Lorg/junit/jupiter/engine/execution/JupiterEngineExecutionContext;Lorg/junit/jupiter/engine/extension/ExtensionRegistry;Lorg/junit/jupiter/engine/execution/JupiterEngineExecutionContext;)Lorg/junit/jupiter/api/extension/TestInstances;+15
+j  org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor$$Lambda+0x00007fa2d814a7a8.getTestInstances(Lorg/junit/jupiter/engine/extension/ExtensionRegistry;Lorg/junit/jupiter/engine/execution/JupiterEngineExecutionContext;)Lorg/junit/jupiter/api/extension/TestInstances;+14
+j  org.junit.jupiter.engine.execution.TestInstancesProvider.getTestInstances(Lorg/junit/jupiter/engine/execution/JupiterEngineExecutionContext;)Lorg/junit/jupiter/api/extension/TestInstances;+6
+j  org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$prepare$0(Lorg/junit/jupiter/engine/execution/JupiterEngineExecutionContext;Lorg/junit/jupiter/engine/descriptor/MethodExtensionContext;)V+5
+j  org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor$$Lambda+0x00007fa2d82051f0.execute()V+12
+j  org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(Lorg/junit/platform/engine/support/hierarchical/ThrowableCollector$Executable;)V+1
+j  org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.prepare(Lorg/junit/jupiter/engine/execution/JupiterEngineExecutionContext;)Lorg/junit/jupiter/engine/execution/JupiterEngineExecutionContext;+71
+j  org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.prepare(Lorg/junit/platform/engine/support/hierarchical/EngineExecutionContext;)Lorg/junit/platform/engine/support/hierarchical/EngineExecutionContext;+5
+j  org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$prepare$0()V+15
+j  org.junit.platform.engine.support.hierarchical.NodeTestTask$$Lambda+0x00007fa2d8129ec0.execute()V+4
+j  org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(Lorg/junit/platform/engine/support/hierarchical/ThrowableCollector$Executable;)V+1
+j  org.junit.platform.engine.support.hierarchical.NodeTestTask.prepare()V+10
+j  org.junit.platform.engine.support.hierarchical.NodeTestTask.execute()V+32
+j  org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService$$Lambda+0x00007fa2d81329f0.accept(Ljava/lang/Object;)V+4
+J 2283 c1 java.util.ArrayList.forEach(Ljava/util/function/Consumer;)V java.base@21.0.13.1 (74 bytes) @ 0x00007fa33481e0d4 [0x00007fa33481dea0+0x0000000000000234]
+j  org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(Ljava/util/List;)V+6
+j  org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(Lorg/junit/platform/engine/support/hierarchical/ThrowableCollector;)V+115
+j  org.junit.platform.engine.support.hierarchical.NodeTestTask$$Lambda+0x00007fa2d8131ed8.execute()V+8
+j  org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(Lorg/junit/platform/engine/support/hierarchical/ThrowableCollector$Executable;)V+1
+j  org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(Lorg/junit/platform/engine/support/hierarchical/ThrowableCollector;Lorg/junit/platform/engine/support/hierarchical/EngineExecutionContext;)V+13
+j  org.junit.platform.engine.support.hierarchical.NodeTestTask$$Lambda+0x00007fa2d8131cb0.invoke(Lorg/junit/platform/engine/support/hierarchical/EngineExecutionContext;)V+9
+j  org.junit.platform.engine.support.hierarchical.Node.around(Lorg/junit/platform/engine/support/hierarchical/EngineExecutionContext;Lorg/junit/platform/engine/support/hierarchical/Node$Invocation;)V+2
+j  org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(Lorg/junit/platform/engine/support/hierarchical/ThrowableCollector;)V+15
+j  org.junit.platform.engine.support.hierarchical.NodeTestTask$$Lambda+0x00007fa2d8131888.execute()V+8
+j  org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(Lorg/junit/platform/engine/support/hierarchical/ThrowableCollector$Executable;)V+1
+j  org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively()V+34
+j  org.junit.platform.engine.support.hierarchical.NodeTestTask.execute()V+79
+j  org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService$$Lambda+0x00007fa2d81329f0.accept(Ljava/lang/Object;)V+4
+j  java.util.ArrayList.forEach(Ljava/util/function/Consumer;)V+46 java.base@21.0.13.1
+j  org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(Ljava/util/List;)V+6
+j  org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(Lorg/junit/platform/engine/support/hierarchical/ThrowableCollector;)V+115
+j  org.junit.platform.engine.support.hierarchical.NodeTestTask$$Lambda+0x00007fa2d8131ed8.execute()V+8
+j  org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(Lorg/junit/platform/engine/support/hierarchical/ThrowableCollector$Executable;)V+1
+j  org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(Lorg/junit/platform/engine/support/hierarchical/ThrowableCollector;Lorg/junit/platform/engine/support/hierarchical/EngineExecutionContext;)V+13
+j  org.junit.platform.engine.support.hierarchical.NodeTestTask$$Lambda+0x00007fa2d8131cb0.invoke(Lorg/junit/platform/engine/support/hierarchical/EngineExecutionContext;)V+9
+j  org.junit.platform.engine.support.hierarchical.Node.around(Lorg/junit/platform/engine/support/hierarchical/EngineExecutionContext;Lorg/junit/platform/engine/support/hierarchical/Node$Invocation;)V+2
+j  org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(Lorg/junit/platform/engine/support/hierarchical/ThrowableCollector;)V+15
+j  org.junit.platform.engine.support.hierarchical.NodeTestTask$$Lambda+0x00007fa2d8131888.execute()V+8
+j  org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(Lorg/junit/platform/engine/support/hierarchical/ThrowableCollector$Executable;)V+1
+j  org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively()V+34
+j  org.junit.platform.engine.support.hierarchical.NodeTestTask.execute()V+79
+j  org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(Lorg/junit/platform/engine/support/hierarchical/HierarchicalTestExecutorService$TestTask;)Ljava/util/concurrent/Future;+1
+j  org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute()Ljava/util/concurrent/Future;+8
+j  org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(Lorg/junit/platform/engine/ExecutionRequest;)V+31
+j  org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(Lorg/junit/platform/engine/TestDescriptor;Lorg/junit/platform/engine/EngineExecutionListener;Lorg/junit/platform/engine/ConfigurationParameters;Lorg/junit/platform/engine/TestEngine;Lorg/junit/platform/engine/OutputDirectoryCreator;Lorg/junit/platform/launcher/core/DiscoveryIssueNotifier;Lorg/junit/platform/engine/support/store/NamespacedHierarchicalStore;Lorg/junit/platform/engine/CancellationToken;)V+26
+j  org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(Lorg/junit/platform/launcher/core/LauncherDiscoveryResult;Lorg/junit/platform/engine/EngineExecutionListener;Lorg/junit/platform/engine/TestEngine;Lorg/junit/platform/engine/support/store/NamespacedHierarchicalStore;Lorg/junit/platform/engine/CancellationToken;)V+177
+j  org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(Lorg/junit/platform/launcher/core/LauncherDiscoveryResult;Lorg/junit/platform/engine/EngineExecutionListener;Lorg/junit/platform/engine/support/store/NamespacedHierarchicalStore;Lorg/junit/platform/engine/CancellationToken;)V+70
+j  org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(Lorg/junit/platform/launcher/core/InternalTestPlan;Lorg/junit/platform/engine/EngineExecutionListener;Lorg/junit/platform/launcher/TestExecutionListener;Lorg/junit/platform/engine/support/store/NamespacedHierarchicalStore;Lorg/junit/platform/engine/CancellationToken;)V+59
+j  org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(Lorg/junit/platform/launcher/core/InternalTestPlan;Lorg/junit/platform/engine/support/store/NamespacedHierarchicalStore;Lorg/junit/platform/engine/CancellationToken;Lorg/junit/platform/launcher/TestExecutionListener;)V+9
+j  org.junit.platform.launcher.core.EngineExecutionOrchestrator$$Lambda+0x00007fa2d811e228.accept(Ljava/lang/Object;)V+20
+j  org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(Lorg/junit/platform/engine/ConfigurationParameters;Lorg/junit/platform/launcher/core/ListenerRegistry;Ljava/util/function/Consumer;)V+51
+j  org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(Lorg/junit/platform/launcher/core/InternalTestPlan;Lorg/junit/platform/engine/support/store/NamespacedHierarchicalStore;Ljava/util/Collection;Lorg/junit/platform/engine/CancellationToken;)V+28
+j  org.junit.platform.launcher.core.DefaultLauncher.execute(Lorg/junit/platform/launcher/core/InternalTestPlan;Ljava/util/Collection;Lorg/junit/platform/engine/CancellationToken;)V+15
+j  org.junit.platform.launcher.core.DefaultLauncher.execute(Lorg/junit/platform/launcher/LauncherExecutionRequest;)V+42
+j  org.junit.platform.launcher.core.DelegatingLauncher.execute(Lorg/junit/platform/launcher/LauncherExecutionRequest;)V+5
+j  org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(Lorg/junit/platform/launcher/LauncherExecutionRequest;)Ljava/lang/Object;+2
+j  org.junit.platform.launcher.core.InterceptingLauncher$$Lambda+0x00007fa2d811bb40.proceed()Ljava/lang/Object;+8
+j  org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(Lorg/junit/platform/launcher/LauncherInterceptor$Invocation;)Ljava/lang/Object;+1
+j  org.junit.platform.launcher.core.InterceptingLauncher.execute(Lorg/junit/platform/launcher/LauncherExecutionRequest;)V+11
+j  org.junit.platform.launcher.core.DelegatingLauncher.execute(Lorg/junit/platform/launcher/LauncherExecutionRequest;)V+5
+j  java.lang.invoke.LambdaForm$DMH+0x00007fa2d80b0800.invokeInterface(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V+24 java.base@21.0.13.1
+j  java.lang.invoke.LambdaForm$MH+0x00007fa2d811d800.invoke(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;+52 java.base@21.0.13.1
+j  java.lang.invoke.Invokers$Holder.invokeExact_MT(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;+20 java.base@21.0.13.1
+j  jdk.internal.reflect.DirectMethodHandleAccessor.invokeImpl(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;+55 java.base@21.0.13.1
+j  jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;+23 java.base@21.0.13.1
+j  java.lang.reflect.Method.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;+102 java.base@21.0.13.1
+j  org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(Ljava/lang/Object;Ljava/lang/reflect/Method;[Ljava/lang/Object;)Ljava/lang/Object;+3
+j  org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(Lorg/junit/platform/launcher/LauncherDiscoveryRequest;[Lorg/junit/platform/launcher/TestExecutionListener;)V+32
+j  org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(Lorg/junit/platform/launcher/LauncherDiscoveryRequest;[Lorg/junit/platform/launcher/TestExecutionListener;)V+19
+j  org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(Lorg/apache/maven/surefire/junitplatform/LauncherAdapter;Lorg/apache/maven/surefire/api/util/TestsToRun;Lorg/apache/maven/surefire/junitplatform/RunListenerAdapter;)V+61
+j  org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(Lorg/apache/maven/surefire/junitplatform/LauncherAdapter;Lorg/apache/maven/surefire/api/util/TestsToRun;Lorg/apache/maven/surefire/junitplatform/RunListenerAdapter;)V+36
+j  org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(Ljava/lang/Object;)Lorg/apache/maven/surefire/api/suite/RunResult;+144
+j  org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess()V+8
+j  org.apache.maven.surefire.booter.ForkedBooter.execute()V+1
+j  org.apache.maven.surefire.booter.ForkedBooter.run(Lorg/apache/maven/surefire/booter/ForkedBooter;[Ljava/lang/String;)V+27
+j  org.apache.maven.surefire.booter.ForkedBooter.main([Ljava/lang/String;)V+10
+v  ~StubRoutines::call_stub 0x00007fa33b937cc6
+
+siginfo: si_signo: 11 (SIGSEGV), si_code: 2 (SEGV_ACCERR), si_addr: 0x00007fa2e7002318
+
+Registers:
+RAX=0x00007fa35197cea0, RBX=0x00007fa34c019e80, RCX=0x0000000000000000, RDX=0x000000070df3db88
+RSP=0x00007fa351bfa770, RBP=0x00007fa351bfa7c0, RSI=0x00007fa34c019e80, RDI=0x00007fa2e7002318
+R8 =0x00007fa351bfa7e8, R9 =0x0000000000000000, R10=0x00007fa33bec97a8, R11=0x00007fa33bec9740
+R12=0x00007fa34c019e80, R13=0x00007fa351bfa7e8, R14=0x00007fa351bfa808, R15=0x000000070deed560
+RIP=0x00007fa350dfb9b4, EFLAGS=0x0000000000010206, CSGSFS=0x002b000000000033, ERR=0x0000000000000004
+  TRAPNO=0x000000000000000e
+
+XMM[0]=0x0000000000000000 0x0000000000000000
+XMM[1]=0x0000000000000000 0x4004cccccccccccd
+XMM[2]=0x0000000000000000 0x4035000000000000
+XMM[3]=0x0000000000000000 0x4035000000000000
+XMM[4]=0x0000000000000000 0x4059000000000000
+XMM[5]=0x0000000000000000 0x4059000000000000
+XMM[6]=0xebbfe664cd763052 0xff5e4e85709bcf1c
+XMM[7]=0xd3bdaae9fe18b8e9 0x586c6e1f3618890c
+XMM[8]=0x03a20f42aaa49e1c 0xb26e4da9d2feee14
+XMM[9]=0x985cf83c985cf83c 0x985cf83ca03efd6d
+XMM[10]=0x0000000000000000 0x0000000007e20531
+XMM[11]=0x33e34cea33e34cea 0x33e34cead4224a57
+XMM[12]=0x0000000000000000 0x00000000a03efd6d
+XMM[13]=0x0000000000000000 0x0000000097176ff7
+XMM[14]=0x0000000000000000 0x00000000e1c18a3e
+XMM[15]=0x0000000000000000 0x0000000000000000
+  MXCSR=0x00001fa2
+
+
+Register to memory mapping:
+
+RAX=0x00007fa35197cea0: <offset 0x000000000137cea0> in /usr/lib/jvm/java-21-openjdk/lib/server/libjvm.so at 0x00007fa350600000
+RBX=0x00007fa34c019e80 is a thread
+RCX=0x0 is null
+RDX=0x000000070df3db88 is an oop: [B 
+{0x000000070df3db88} - klass: {type array byte}
+ - length: 40
+RSP=0x00007fa351bfa770 is pointing into the stack for thread: 0x00007fa34c019e80
+RBP=0x00007fa351bfa7c0 is pointing into the stack for thread: 0x00007fa34c019e80
+RSI=0x00007fa34c019e80 is a thread
+RDI=0x00007fa2e7002318 is an unknown value
+R8 =0x00007fa351bfa7e8 is pointing into the stack for thread: 0x00007fa34c019e80
+R9 =0x0 is null
+R10=0x00007fa33bec97a8 is at entry_point+136 in (nmethod*)0x00007fa33bec9590
+Compiled method (n/a) 1768   10     n 0       java.lang.System::arraycopy (native)
+ total in heap  [0x00007fa33bec9590,0x00007fa33bec9920] = 912
+ relocation     [0x00007fa33bec96e8,0x00007fa33bec9720] = 56
+ main code      [0x00007fa33bec9720,0x00007fa33bec991c] = 508
+ stub code      [0x00007fa33bec991c,0x00007fa33bec9920] = 4
+0x00007fa33bec975f:   4c 89 0c 24 4d 8b c8 48 89 4c 24 18 48 83 f9 00
+0x00007fa33bec976f:   4c 8d 44 24 18 4c 0f 44 44 24 18 48 8b ca 48 89
+0x00007fa33bec977f:   74 24 08 48 83 fe 00 48 8d 54 24 08 48 0f 44 54
+0x00007fa33bec978f:   24 08 49 be c8 00 e8 ff 07 00 00 00 4c 89 74 24
+0x00007fa33bec979f:   38 4c 8d 74 24 38 49 8b f6 c5 f8 77 
+R11=0x00007fa33bec9740 is at entry_point+32 in (nmethod*)0x00007fa33bec9590
+Compiled method (n/a) 1768   10     n 0       java.lang.System::arraycopy (native)
+ total in heap  [0x00007fa33bec9590,0x00007fa33bec9920] = 912
+ relocation     [0x00007fa33bec96e8,0x00007fa33bec9720] = 56
+ main code      [0x00007fa33bec9720,0x00007fa33bec991c] = 508
+ stub code      [0x00007fa33bec991c,0x00007fa33bec9920] = 4
+0x00007fa33bec9740:   89 84 24 00 c0 fe ff 55 48 8b ec 48 83 ec 50 90
+0x00007fa33bec9750:   41 81 7f 20 03 00 00 00 74 05 
+R12=0x00007fa34c019e80 is a thread
+R13=0x00007fa351bfa7e8 is pointing into the stack for thread: 0x00007fa34c019e80
+R14=0x00007fa351bfa808 is pointing into the stack for thread: 0x00007fa34c019e80
+R15=
+[error occurred during error reporting (printing register info), id 0xb, SIGSEGV (0xb) at pc=0x00007fa350ba94fe]
+
+Top of Stack: (sp=0x00007fa351bfa770)
+0x00007fa351bfa770:   0000000000000000 0000004d00000000   ............M...
+0x00007fa351bfa780:   00007fa34c019e80 0000000000000001   ...L............
+0x00007fa351bfa790:   00007fa2d7002318 00007fa2d701b108   .#..............
+0x00007fa351bfa7a0:   0000000000000000 00007fa351bfa830   ........0..Q....
+0x00007fa351bfa7b0:   00007fa351bfa810 00007fa34c019e80   ...Q.......L....
+0x00007fa351bfa7c0:   00007fa351bfa820 00007fa33bec9823    ..Q....#..;....
+0x00007fa351bfa7d0:   0000000000000028 000000070deed560   (.......`.......
+0x00007fa351bfa7e0:   0000000100000028 000000070df3db88   (...............
+0x00007fa351bfa7f0:   00007fa34c019e80 0000000000000000   ...L............
+0x00007fa351bfa800:   00007fa2d7b03afc 00000007ffe800c8   .:..............
+0x00007fa351bfa810:   00007fa351bfa840 00007fa350d042c7   @..Q.....B.P....
+0x00007fa351bfa820:   00007fa351bfa8a0 00007fa33b93f180   ...Q.......;....
+0x00007fa351bfa830:   0000000000000028 0000000000000000   (...............
+0x00007fa351bfa840:   000000070df3db88 000000000000004d   ........M.......
+0x00007fa351bfa850:   000000070deed560 00007fa351bfa858   `.......X..Q....
+0x00007fa351bfa860:   00007fa2d7b03b09 0000000000000006   .;..............
+0x00007fa351bfa870:   00007fa2d7384980 0000000000000000   .I8.............
+0x00007fa351bfa880:   00000007ffebc748 00007fa2d7385ee8   H........^8.....
+0x00007fa351bfa890:   00007fa351bfa830 00007fa351bfa8d0   0..Q.......Q....
+0x00007fa351bfa8a0:   00007fa351bfa920 00007fa33b93f2f2    ..Q.......;....
+0x00007fa351bfa8b0:   000000070df3db88 0000000000000028   ........(.......
+0x00007fa351bfa8c0:   000000000000004d 000000000000000b   M...............
+0x00007fa351bfa8d0:   000000070deed5e8 00007fa351bfa8d8   ...........Q....
+0x00007fa351bfa8e0:   00007fa2d7b03a71 0000000000000002   q:..............
+0x00007fa351bfa8f0:   00007fa2d7384980 0000000000000000   .I8.............
+0x00007fa351bfa900:   00000007ffebc748 00007fa2d7385e90   H........^8.....
+0x00007fa351bfa910:   00007fa351bfa8d0 00007fa351bfa930   ...Q....0..Q....
+0x00007fa351bfa920:   00007fa351bfa980 00007fa33b93f798   ...Q.......;....
+0x00007fa351bfa930:   000000070deed5e8 00007fa351bfa938   ........8..Q....
+0x00007fa351bfa940:   00007fa2cca5e98d 0000000000000002   ................
+0x00007fa351bfa950:   00007fa2cca744d0 0000000000000000   .D..............
+0x00007fa351bfa960:   000000071890d888 00007fa2cca5e9b0   ................
+
+Instructions: (pc=0x00007fa350dfb9b4)
+0x00007fa350dfb8b4:   e8 e7 5a f3 ff e9 1a ff ff ff 66 90 f3 0f 1e fa
+0x00007fa350dfb8c4:   55 48 8d 05 44 9b c0 00 48 89 e5 80 38 00 75 2c
+0x00007fa350dfb8d4:   48 8d 15 42 27 b8 00 31 c0 80 3a 00 75 06 5d c3
+0x00007fa350dfb8e4:   0f 1f 40 00 bf 70 03 00 00 67 e8 0d ad 01 00 5d
+0x00007fa350dfb8f4:   83 f0 01 c3 0f 1f 84 00 00 00 00 00 67 e8 aa 26
+0x00007fa350dfb904:   6a 00 eb cc 0f 1f 84 00 00 00 00 00 f3 0f 1e fa
+0x00007fa350dfb914:   55 48 89 e5 48 83 ec 50 48 89 5d d8 48 8d 9f 40
+0x00007fa350dfb924:   fc ff ff 4c 89 6d e8 4d 89 c5 4c 89 7d f8 49 89
+0x00007fa350dfb934:   d7 4c 89 65 e0 8b 83 70 04 00 00 89 4d bc 44 89
+0x00007fa350dfb944:   4d b8 2d ad de 00 00 83 f8 01 0f 86 1c 01 00 00
+0x00007fa350dfb954:   48 8d 7d c0 48 89 de 48 c7 45 c0 00 00 00 00 e8
+0x00007fa350dfb964:   28 a2 fd ff 4c 8b 65 c0 4d 85 ff 0f 84 ab 00 00
+0x00007fa350dfb974:   00 4d 85 ed 0f 84 a2 00 00 00 4c 89 ff e8 4a ad
+0x00007fa350dfb984:   fd ff 4c 89 ef 49 89 c7 e8 3f ad fd ff 48 89 c2
+0x00007fa350dfb994:   48 8d 05 6d 2d b8 00 80 38 00 74 70 48 8d 05 f9
+0x00007fa350dfb9a4:   14 b8 00 41 8b 7f 08 8b 48 08 48 d3 e7 48 03 38
+0x00007fa350dfb9b4:   48 8b 07 48 83 ec 08 48 89 d1 44 8b 4d 10 44 8b
+0x00007fa350dfb9c4:   45 b8 8b 55 bc 53 4c 89 fe ff 90 a0 00 00 00 48
+0x00007fa350dfb9d4:   8b bb 98 01 00 00 e8 21 97 fd ff 49 8d bc 24 a0
+0x00007fa350dfb9e4:   03 00 00 67 e8 03 23 d8 ff 41 c7 84 24 4c 04 00
+0x00007fa350dfb9f4:   00 04 00 00 00 58 5a 48 8b 5d d8 4c 8b 65 e0 4c
+0x00007fa350dfba04:   8b 6d e8 4c 8b 7d f8 c9 c3 0f 1f 00 49 8b 7f 08
+0x00007fa350dfba14:   eb 9e 66 2e 0f 1f 84 00 00 00 00 00 48 8d 05 99
+0x00007fa350dfba24:   bd be 00 45 31 c0 ba 29 01 00 00 48 89 df 48 8d
+0x00007fa350dfba34:   35 e7 f9 80 00 48 8b 88 00 05 00 00 67 e8 8a 2c
+0x00007fa350dfba44:   d6 ff 48 8b bb 98 01 00 00 e8 ae 96 fd ff 49 8d
+0x00007fa350dfba54:   bc 24 a0 03 00 00 67 e8 90 22 d8 ff 41 c7 84 24
+0x00007fa350dfba64:   4c 04 00 00 04 00 00 00 eb 8d 66 90 48 89 df 67
+0x00007fa350dfba74:   e8 27 59 f3 ff e9 d6 fe ff ff 66 90 f3 0f 1e fa
+0x00007fa350dfba84:   55 48 89 e5 41 54 49 89 f4 53 48 8d 9f 40 fc ff
+0x00007fa350dfba94:   ff 48 83 ec 20 8b 83 70 04 00 00 2d ad de 00 00
+0x00007fa350dfbaa4:   83 f8 01 0f 86 e3 00 00 00 48 8d 7d d0 48 89 de
+
+
+Stack slot to memory mapping:
+
+stack at sp + 0 slots: 0x0 is null
+stack at sp + 1 slots: 0x0000004d00000000 is an unknown value
+stack at sp + 2 slots: 0x00007fa34c019e80 is a thread
+stack at sp + 3 slots: 0x0000000000000001 is an unknown value
+stack at sp + 4 slots: 0x00007fa2d7002318 is a pointer to class: 
+stack at sp + 5 slots: {method} {0x00007fa2d701b108} 'arraycopy' '(Ljava/lang/Object;ILjava/lang/Object;II)V' in 'java/lang/System'
+stack at sp + 6 slots: 0x0 is null
+stack at sp + 7 slots: 0x00007fa351bfa830 is pointing into the stack for thread: 0x00007fa34c019e80
+
+
+Compiled method (n/a) 1771   10     n 0       java.lang.System::arraycopy (native)
+ total in heap  [0x00007fa33bec9590,0x00007fa33bec9920] = 912
+ relocation     [0x00007fa33bec96e8,0x00007fa33bec9720] = 56
+ main code      [0x00007fa33bec9720,0x00007fa33bec991c] = 508
+ stub code      [0x00007fa33bec991c,0x00007fa33bec9920] = 4
+
+[Constant Pool (empty)]
+
+[MachCode]
+[Entry Point]
+  # {method} {0x00007fa2d701b108} 'arraycopy' '(Ljava/lang/Object;ILjava/lang/Object;II)V' in 'java/lang/System'
+  # parm0:    rsi:rsi   = 'java/lang/Object'
+  # parm1:    rdx       = int
+  # parm2:    rcx:rcx   = 'java/lang/Object'
+  # parm3:    r8        = int
+  # parm4:    r9        = int
+  #           [sp+0x60]  (sp of caller)
+  0x00007fa33bec9720: 448b 5608 | 49bb 0000 | 00d7 a27f | 0000 4d03 | d349 3bc2 | 0f84 0600 
+
+  0x00007fa33bec9738: ;   {runtime_call ic_miss_stub}
+  0x00007fa33bec9738: 0000 e941 | b9ab ff90 
+[Verified Entry Point]
+  0x00007fa33bec9740: 8984 2400 | c0fe ff55 | 488b ec48 | 83ec 5090 | 4181 7f20 | 0300 0000 
+
+  0x00007fa33bec9758: ;   {runtime_call StubRoutines (final stubs)}
+  0x00007fa33bec9758: 7405 e841 | 1daa ff4c | 890c 244d | 8bc8 4889 | 4c24 1848 | 83f9 004c | 8d44 2418 | 4c0f 4444 
+  0x00007fa33bec9778: 2418 488b | ca48 8974 | 2408 4883 | fe00 488d | 5424 0848 | 0f44 5424 
+
+  0x00007fa33bec9790: ;   {oop(a 'java/lang/Class'{0x00000007ffe800c8} = 'java/lang/System')}
+  0x00007fa33bec9790: 0849 bec8 | 00e8 ff07 | 0000 004c | 8974 2438 | 4c8d 7424 | 3849 8bf6 
+
+  0x00007fa33bec97a8: ;   {internal_word}
+  0x00007fa33bec97a8: c5f8 7749 | baa8 97ec | 3ba3 7f00 | 004d 8997 | a803 0000 | 4989 a7a0 
+
+  0x00007fa33bec97c0: ;   {external_word}
+  0x00007fa33bec97c0: 0300 0080 | 3dab 51af | 1500 0f84 | 3c00 0000 | 5652 5141 
+
+  0x00007fa33bec97d4: ;   {metadata({method} {0x00007fa2d701b108} 'arraycopy' '(Ljava/lang/Object;ILjava/lang/Object;II)V' in 'java/lang/System')}
+  0x00007fa33bec97d4: 5041 5148 | be08 b101 | d7a2 7f00 | 0049 8bff | 40f6 c40f | 0f84 1200 | 0000 4883 
+
+  0x00007fa33bec97f0: ;   {runtime_call}
+  0x00007fa33bec97f0: ec08 e889 | 5835 1548 | 83c4 08e9 | 0500 0000 
+
+  0x00007fa33bec9800: ;   {runtime_call}
+  0x00007fa33bec9800: e87b 5835 | 1541 5941 | 5859 5a5e | 498d bfc0 | 0300 0041 | c787 4c04 | 0000 0400 
+
+  0x00007fa33bec981c: ;   {runtime_call JVM_ArrayCopy}
+  0x00007fa33bec981c: 0000 e8ed | 20f3 14c5 | f877 41c7 | 874c 0400 | 0005 0000 | 00f0 8344 | 24c0 0049 | 3baf 5004 
+  0x00007fa33bec983c: 0000 0f87 | 0e00 0000 | 4183 bf48 | 0400 0000 | 0f84 1c00 | 0000 c5f8 | 7749 8bff | 4c8b e448 
+  0x00007fa33bec985c: 83ec 0048 
+
+  0x00007fa33bec9860: ;   {runtime_call}
+  0x00007fa33bec9860: 83e4 f0e8 | 8888 e614 | 498b e44d | 33e4 41c7 | 874c 0400 | 0008 0000 | 0041 83bf | c804 0000 
+  0x00007fa33bec9880: 020f 8477 
+
+  0x00007fa33bec9884: ;   {external_word}
+  0x00007fa33bec9884: 0000 0080 | 3de7 50af | 1500 0f84 | 2e00 0000 
+
+  0x00007fa33bec9894: ;   {metadata({method} {0x00007fa2d701b108} 'arraycopy' '(Ljava/lang/Object;ILjava/lang/Object;II)V' in 'java/lang/System')}
+  0x00007fa33bec9894: 48be 08b1 | 01d7 a27f | 0000 498b | ff40 f6c4 | 0f0f 8412 | 0000 0048 
+
+  0x00007fa33bec98ac: ;   {runtime_call}
+  0x00007fa33bec98ac: 83ec 08e8 | ec57 3515 | 4883 c408 | e905 0000 
+
+  0x00007fa33bec98bc: ;   {runtime_call}
+  0x00007fa33bec98bc: 00e8 de57 | 3515 49c7 | 87a0 0300 | 0000 0000 | 0049 c787 | a803 0000 | 0000 0000 | c5f8 7749 
+  0x00007fa33bec98dc: 8b8f 3004 | 0000 c781 | 0001 0000 | 0000 0000 | c949 837f | 0800 0f85 | 0100 0000 
+
+  0x00007fa33bec98f8: ;   {runtime_call StubRoutines (initial stubs)}
+  0x00007fa33bec98f8: c3e9 02e3 | a6ff c5f8 | 774c 8be4 | 4883 ec00 | 4883 e4f0 
+
+  0x00007fa33bec990c: ;   {runtime_call}
+  0x00007fa33bec990c: e81f 6735 | 1549 8be4 | 4d33 e4e9 | 6bff ffff 
+[Stub Code]
+  0x00007fa33bec991c: f4f4 f4f4 
+[/MachCode]
+
+
+Compiled method (c1) 1772 1581       3       java.util.stream.ReferencePipeline$3$1::accept (23 bytes)
+ total in heap  [0x00007fa3346c8010,0x00007fa3346c8558] = 1352
+ relocation     [0x00007fa3346c8168,0x00007fa3346c81c0] = 88
+ main code      [0x00007fa3346c81c0,0x00007fa3346c8428] = 616
+ stub code      [0x00007fa3346c8428,0x00007fa3346c8478] = 80
+ metadata       [0x00007fa3346c8478,0x00007fa3346c8480] = 8
+ scopes data    [0x00007fa3346c8480,0x00007fa3346c84b0] = 48
+ scopes pcs     [0x00007fa3346c84b0,0x00007fa3346c8530] = 128
+ dependencies   [0x00007fa3346c8530,0x00007fa3346c8538] = 8
+ nul chk table  [0x00007fa3346c8538,0x00007fa3346c8558] = 32
+
+[Constant Pool (empty)]
+
+[MachCode]
+[Entry Point]
+  # {method} {0x00007fa2d7353088} 'accept' '(Ljava/lang/Object;)V' in 'java/util/stream/ReferencePipeline$3$1'
+  # this:     rsi:rsi   = 'java/util/stream/ReferencePipeline$3$1'
+  # parm0:    rdx:rdx   = 'java/lang/Object'
+  #           [sp+0x40]  (sp of caller)
+  0x00007fa3346c81c0: 448b 5608 | 49bb 0000 | 00d7 a27f | 0000 4d03 | d34c 3bd0 
+
+  0x00007fa3346c81d4: ;   {runtime_call ic_miss_stub}
+  0x00007fa3346c81d4: 0f85 a6ce | 2b07 660f | 1f44 0000 
+[Verified Entry Point]
+  0x00007fa3346c81e0: 8984 2400 | c0fe ff55 | 4883 ec30 | 4181 7f20 | 0300 0000 
+
+  0x00007fa3346c81f4: ;   {runtime_call StubRoutines (final stubs)}
+  0x00007fa3346c81f4: 7405 e8a5 
+
+  0x00007fa3346c81f8: ;   {metadata(method data for {method} {0x00007fa2d7353088} 'accept' '(Ljava/lang/Object;)V' in 'java/util/stream/ReferencePipeline$3$1')}
+  0x00007fa3346c81f8: 322a 0748 | bf70 a831 | cca2 7f00 | 008b 9ff4 | 0000 0083 | c302 899f | f400 0000 | 81e3 fe07 
+  0x00007fa3346c8218: 0000 85db | 0f84 9501 | 0000 8b7e | 0c48 c1e7 | 038b 7610 | 48c1 e603 
+
+  0x00007fa3346c8230: ; implicit exception: dispatches to 0x00007fa3346c83d8
+  0x00007fa3346c8230: 8b76 3448 | c1e6 0348 | 3b06 488b 
+
+  0x00007fa3346c823c: ;   {metadata(method data for {method} {0x00007fa2d7353088} 'accept' '(Ljava/lang/Object;)V' in 'java/util/stream/ReferencePipeline$3$1')}
+  0x00007fa3346c823c: de48 b870 | a831 cca2 | 7f00 008b | 5b08 49ba | 0000 00d7 | a27f 0000 | 4903 da48 | 3b98 4801 
+  0x00007fa3346c825c: 0000 750d | 4883 8050 | 0100 0001 | e960 0000 | 0048 3b98 | 5801 0000 | 750d 4883 | 8060 0100 
+  0x00007fa3346c827c: 0001 e94a | 0000 0048 | 83b8 4801 | 0000 0075 | 1748 8998 | 4801 0000 | 48c7 8050 | 0100 0001 
+  0x00007fa3346c829c: 0000 00e9 | 2900 0000 | 4883 b858 | 0100 0000 | 7517 4889 | 9858 0100 | 0048 c780 | 6001 0000 
+  0x00007fa3346c82bc: 0100 0000 | e908 0000 | 0048 8380 | 3801 0000 | 0148 897c | 2420 6666 | 9048 b8d0 | 0be0 4ca3 
+  0x00007fa3346c82dc: ;   {virtual_call}
+  0x00007fa3346c82dc: 7f00 00e8 
+
+  0x00007fa3346c82e0: ; ImmutableOopMap {[32]=Oop }
+                      ;*invokeinterface apply {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.util.stream.ReferencePipeline$3$1::accept@12 (line 197)
+  0x00007fa3346c82e0: 3c3a 3a07 
+
+  0x00007fa3346c82e4: ;   {other}
+  0x00007fa3346c82e4: 0f1f 8400 | d402 0000 | 488b 7c24 | 2048 3b07 
+
+  0x00007fa3346c82f4: ;   {metadata(method data for {method} {0x00007fa2d7353088} 'accept' '(Ljava/lang/Object;)V' in 'java/util/stream/ReferencePipeline$3$1')}
+  0x00007fa3346c82f4: 488b d748 | be70 a831 | cca2 7f00 | 008b 5208 | 49ba 0000 | 00d7 a27f | 0000 4903 | d248 3b96 
+  0x00007fa3346c8314: 8001 0000 | 750d 4883 | 8688 0100 | 0001 e960 | 0000 0048 | 3b96 9001 | 0000 750d | 4883 8698 
+  0x00007fa3346c8334: 0100 0001 | e94a 0000 | 0048 83be | 8001 0000 | 0075 1748 | 8996 8001 | 0000 48c7 | 8688 0100 
+  0x00007fa3346c8354: 0001 0000 | 00e9 2900 | 0000 4883 | be90 0100 | 0000 7517 | 4889 9690 | 0100 0048 | c786 9801 
+  0x00007fa3346c8374: 0000 0100 | 0000 e908 | 0000 0048 | 8386 7001 | 0000 0148 | 8bd0 488b | f748 b800 | 0ce0 4ca3 
+  0x00007fa3346c8394: ;   {virtual_call}
+  0x00007fa3346c8394: 7f00 00e8 
+
+  0x00007fa3346c8398: ; ImmutableOopMap {}
+                      ;*invokeinterface accept {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.util.stream.ReferencePipeline$3$1::accept@17 (line 197)
+  0x00007fa3346c8398: f43a 3a07 
+
+  0x00007fa3346c839c: ;   {other}
+  0x00007fa3346c839c: 0f1f 8400 | 8c03 0001 | 4883 c430 
+
+  0x00007fa3346c83a8: ;   {poll_return}
+  0x00007fa3346c83a8: 5d49 3ba7 | 5004 0000 | 0f87 3100 
+
+  0x00007fa3346c83b4: ;   {metadata({method} {0x00007fa2d7353088} 'accept' '(Ljava/lang/Object;)V' in 'java/util/stream/ReferencePipeline$3$1')}
+  0x00007fa3346c83b4: 0000 c349 | ba88 3035 | d7a2 7f00 | 004c 8954 | 2408 48c7 | 0424 ffff 
+
+  0x00007fa3346c83cc: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x00007fa3346c83cc: ffff e8ad 
+
+  0x00007fa3346c83d0: ; ImmutableOopMap {rsi=Oop rdx=Oop }
+                      ;*synchronization entry
+                      ; - java.util.stream.ReferencePipeline$3$1::accept@-1 (line 197)
+  0x00007fa3346c83d0: 9838 07e9 | 4afe ffff 
+
+  0x00007fa3346c83d8: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x00007fa3346c83d8: e8a3 2538 
+
+  0x00007fa3346c83dc: ; ImmutableOopMap {rdx=Oop rdi=Oop }
+                      ;*getfield val$mapper {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.util.stream.ReferencePipeline$3$1::accept@8 (line 197)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x00007fa3346c83dc: 07e8 9e25 
+
+  0x00007fa3346c83e0: ; ImmutableOopMap {rdx=Oop rdi=Oop rsi=Oop }
+                      ;*invokeinterface apply {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.util.stream.ReferencePipeline$3$1::accept@12 (line 197)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x00007fa3346c83e0: 3807 e899 
+
+  0x00007fa3346c83e4: ; ImmutableOopMap {rax=Oop rdi=Oop }
+                      ;*invokeinterface accept {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.util.stream.ReferencePipeline$3$1::accept@17 (line 197)
+                      ;   {internal_word}
+  0x00007fa3346c83e4: 2538 0749 | baa9 836c | 34a3 7f00 | 004d 8997 | 6804 0000 
+
+  0x00007fa3346c83f8: ;   {runtime_call SafepointBlob}
+  0x00007fa3346c83f8: e903 3c2c | 0749 8b87 | 0005 0000 | 49c7 8700 | 0500 0000 | 0000 0049 | c787 0805 | 0000 0000 
+  0x00007fa3346c8418: 0000 4883 
+
+  0x00007fa3346c841c: ;   {runtime_call unwind_exception Runtime1 stub}
+  0x00007fa3346c841c: c430 5de9 | 5c0d 3807 | f4f4 f4f4 
+[Stub Code]
+  0x00007fa3346c8428: ;   {no_reloc}
+  0x00007fa3346c8428: 0f1f 4400 
+
+  0x00007fa3346c842c: ;   {static_stub}
+  0x00007fa3346c842c: 0048 bb00 | 0000 0000 
+
+  0x00007fa3346c8434: ;   {runtime_call nmethod}
+  0x00007fa3346c8434: 0000 00e9 | fbff ffff 
+
+  0x00007fa3346c843c: ;   {static_stub}
+  0x00007fa3346c843c: 9048 bb00 | 0000 0000 
+
+  0x00007fa3346c8444: ;   {runtime_call nmethod}
+  0x00007fa3346c8444: 0000 00e9 | fbff ffff 
+[Exception Handler]
+  0x00007fa3346c844c: ;   {runtime_call handle_exception_from_callee Runtime1 stub}
+  0x00007fa3346c844c: e8af 4738 
+
+  0x00007fa3346c8450: ;   {external_word}
+  0x00007fa3346c8450: 0748 bfa7 | e15a 51a3 | 7f00 0048 
+
+  0x00007fa3346c845c: ;   {runtime_call}
+  0x00007fa3346c845c: 83e4 f0e8 | fc39 961c 
+
+  0x00007fa3346c8464: ;   {section_word}
+  0x00007fa3346c8464: f449 ba65 | 846c 34a3 | 7f00 0041 
+
+  0x00007fa3346c8470: ;   {runtime_call DeoptimizationBlob}
+  0x00007fa3346c8470: 52e9 2a2e | 2c07 f4f4 
+[/MachCode]
+
+
+Compiled method (c1) 1776 1361       3       java.util.stream.ReferencePipeline$2$1::accept (27 bytes)
+ total in heap  [0x00007fa334666b90,0x00007fa334667120] = 1424
+ relocation     [0x00007fa334666ce8,0x00007fa334666d40] = 88
+ main code      [0x00007fa334666d40,0x00007fa334666fe8] = 680
+ stub code      [0x00007fa334666fe8,0x00007fa334667038] = 80
+ metadata       [0x00007fa334667038,0x00007fa334667040] = 8
+ scopes data    [0x00007fa334667040,0x00007fa334667078] = 56
+ scopes pcs     [0x00007fa334667078,0x00007fa3346670f8] = 128
+ dependencies   [0x00007fa3346670f8,0x00007fa334667100] = 8
+ nul chk table  [0x00007fa334667100,0x00007fa334667120] = 32
+
+[Constant Pool (empty)]
+
+[MachCode]
+[Entry Point]
+  # {method} {0x00007fa2d7353770} 'accept' '(Ljava/lang/Object;)V' in 'java/util/stream/ReferencePipeline$2$1'
+  # this:     rsi:rsi   = 'java/util/stream/ReferencePipeline$2$1'
+  # parm0:    rdx:rdx   = 'java/lang/Object'
+  #           [sp+0x40]  (sp of caller)
+  0x00007fa334666d40: 448b 5608 | 49bb 0000 | 00d7 a27f | 0000 4d03 | d34c 3bd0 
+
+  0x00007fa334666d54: ;   {runtime_call ic_miss_stub}
+  0x00007fa334666d54: 0f85 26e3 | 3107 660f | 1f44 0000 
+[Verified Entry Point]
+  0x00007fa334666d60: e91b 722d | 07fe ff55 | 4883 ec30 | 4181 7f20 | 0200 0000 
+
+  0x00007fa334666d74: ;   {runtime_call StubRoutines (final stubs)}
+  0x00007fa334666d74: 7405 e825 
+
+  0x00007fa334666d78: ;   {metadata(method data for {method} {0x00007fa2d7353770} 'accept' '(Ljava/lang/Object;)V' in 'java/util/stream/ReferencePipeline$2$1')}
+  0x00007fa334666d78: 4730 0748 | bfd0 712e | cca2 7f00 | 008b 9ff4 | 0000 0083 | c302 899f | f400 0000 | 81e3 fe07 
+  0x00007fa334666d98: 0000 85db | 0f84 d501 | 0000 8b7e | 1048 c1e7 | 038b 7f34 | 48c1 e703 
+
+  0x00007fa334666db0: ; implicit exception: dispatches to 0x00007fa334666f9d
+  0x00007fa334666db0: 483b 0748 
+
+  0x00007fa334666db4: ;   {metadata(method data for {method} {0x00007fa2d7353770} 'accept' '(Ljava/lang/Object;)V' in 'java/util/stream/ReferencePipeline$2$1')}
+  0x00007fa334666db4: 8bdf 48b8 | d071 2ecc | a27f 0000 | 8b5b 0849 | ba00 0000 | d7a2 7f00 | 0049 03da | 483b 9848 
+  0x00007fa334666dd4: 0100 0075 | 0d48 8380 | 5001 0000 | 01e9 6000 | 0000 483b | 9858 0100 | 0075 0d48 | 8380 6001 
+  0x00007fa334666df4: 0000 01e9 | 4a00 0000 | 4883 b848 | 0100 0000 | 7517 4889 | 9848 0100 | 0048 c780 | 5001 0000 
+  0x00007fa334666e14: 0100 0000 | e929 0000 | 0048 83b8 | 5801 0000 | 0075 1748 | 8998 5801 | 0000 48c7 | 8060 0100 
+  0x00007fa334666e34: 0001 0000 | 00e9 0800 | 0000 4883 | 8038 0100 | 0001 488b | da48 8bd3 | 4889 7424 | 1848 8bf7 
+  0x00007fa334666e54: 4889 5c24 | 200f 1f40 | 0048 b820 | 28dd 4ca3 
+
+  0x00007fa334666e64: ;   {virtual_call}
+  0x00007fa334666e64: 7f00 00e8 
+
+  0x00007fa334666e68: ; ImmutableOopMap {[24]=Oop [32]=Oop }
+                      ;*invokeinterface test {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.util.stream.ReferencePipeline$2$1::accept@8 (line 178)
+  0x00007fa334666e68: b44e 4007 
+
+  0x00007fa334666e6c: ;   {other}
+  0x00007fa334666e6c: 0f1f 8400 | dc02 0000 
+
+  0x00007fa334666e74: ;   {metadata(method data for {method} {0x00007fa2d7353770} 'accept' '(Ljava/lang/Object;)V' in 'java/util/stream/ReferencePipeline$2$1')}
+  0x00007fa334666e74: 85c0 48ba | d071 2ecc | a27f 0000 | 48c7 c670 | 0100 0074 | 0748 c7c6 | 8001 0000 | 488b 3c32 
+  0x00007fa334666e94: 488d 7f01 | 4889 3c32 | 0f84 c200 | 0000 488b | 5424 2048 | 8b74 2418 | 8b76 0c48 | c1e6 0348 
+  0x00007fa334666eb4: 3b06 488b 
+
+  0x00007fa334666eb8: ;   {metadata(method data for {method} {0x00007fa2d7353770} 'accept' '(Ljava/lang/Object;)V' in 'java/util/stream/ReferencePipeline$2$1')}
+  0x00007fa334666eb8: fe48 bbd0 | 712e cca2 | 7f00 008b | 7f08 49ba | 0000 00d7 | a27f 0000 | 4903 fa48 | 3bbb a001 
+  0x00007fa334666ed8: 0000 750d | 4883 83a8 | 0100 0001 | e960 0000 | 0048 3bbb | b001 0000 | 750d 4883 | 83b8 0100 
+  0x00007fa334666ef8: 0001 e94a | 0000 0048 | 83bb a001 | 0000 0075 | 1748 89bb | a001 0000 | 48c7 83a8 | 0100 0001 
+  0x00007fa334666f18: 0000 00e9 | 2900 0000 | 4883 bbb0 | 0100 0000 | 7517 4889 | bbb0 0100 | 0048 c783 | b801 0000 
+  0x00007fa334666f38: 0100 0000 | e908 0000 | 0048 8383 | 9001 0000 | 010f 1f40 | 0048 b8e0 | dadd 4ca3 
+
+  0x00007fa334666f54: ;   {virtual_call}
+  0x00007fa334666f54: 7f00 00e8 
+
+  0x00007fa334666f58: ; ImmutableOopMap {}
+                      ;*invokeinterface accept {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.util.stream.ReferencePipeline$2$1::accept@21 (line 179)
+  0x00007fa334666f58: 344f 4007 
+
+  0x00007fa334666f5c: ;   {other}
+  0x00007fa334666f5c: 0f1f 8400 | cc03 0001 | 4883 c430 
+
+  0x00007fa334666f68: ;   {poll_return}
+  0x00007fa334666f68: 5d49 3ba7 | 5004 0000 | 0f87 3100 
+
+  0x00007fa334666f74: ;   {metadata({method} {0x00007fa2d7353770} 'accept' '(Ljava/lang/Object;)V' in 'java/util/stream/ReferencePipeline$2$1')}
+  0x00007fa334666f74: 0000 c349 | ba70 3735 | d7a2 7f00 | 004c 8954 | 2408 48c7 | 0424 ffff 
+
+  0x00007fa334666f8c: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x00007fa334666f8c: ffff e8ed 
+
+  0x00007fa334666f90: ; ImmutableOopMap {rsi=Oop rdx=Oop }
+                      ;*synchronization entry
+                      ; - java.util.stream.ReferencePipeline$2$1::accept@-1 (line 178)
+  0x00007fa334666f90: ac3e 07e9 | 0afe ffff 
+
+  0x00007fa334666f98: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x00007fa334666f98: e8e3 393e 
+
+  0x00007fa334666f9c: ; ImmutableOopMap {rsi=Oop rdx=Oop }
+                      ;*getfield val$predicate {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.util.stream.ReferencePipeline$2$1::accept@4 (line 178)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x00007fa334666f9c: 07e8 de39 
+
+  0x00007fa334666fa0: ; ImmutableOopMap {rsi=Oop rdx=Oop rdi=Oop }
+                      ;*invokeinterface test {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.util.stream.ReferencePipeline$2$1::accept@8 (line 178)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x00007fa334666fa0: 3e07 e8d9 
+
+  0x00007fa334666fa4: ; ImmutableOopMap {rdx=Oop rsi=Oop }
+                      ;*invokeinterface accept {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.util.stream.ReferencePipeline$2$1::accept@21 (line 179)
+                      ;   {internal_word}
+  0x00007fa334666fa4: 393e 0749 | ba69 6f66 | 34a3 7f00 | 004d 8997 | 6804 0000 
+
+  0x00007fa334666fb8: ;   {runtime_call SafepointBlob}
+  0x00007fa334666fb8: e943 5032 | 0749 8b87 | 0005 0000 | 49c7 8700 | 0500 0000 | 0000 0049 | c787 0805 | 0000 0000 
+  0x00007fa334666fd8: 0000 4883 
+
+  0x00007fa334666fdc: ;   {runtime_call unwind_exception Runtime1 stub}
+  0x00007fa334666fdc: c430 5de9 | 9c21 3e07 | f4f4 f4f4 
+[Stub Code]
+  0x00007fa334666fe8: ;   {no_reloc}
+  0x00007fa334666fe8: 0f1f 4400 
+
+  0x00007fa334666fec: ;   {static_stub}
+  0x00007fa334666fec: 0048 bb00 | 0000 0000 
+
+  0x00007fa334666ff4: ;   {runtime_call nmethod}
+  0x00007fa334666ff4: 0000 00e9 | fbff ffff 
+
+  0x00007fa334666ffc: ;   {static_stub}
+  0x00007fa334666ffc: 9048 bb00 | 0000 0000 
+
+  0x00007fa334667004: ;   {runtime_call nmethod}
+  0x00007fa334667004: 0000 00e9 | fbff ffff 
+[Exception Handler]
+  0x00007fa33466700c: ;   {runtime_call handle_exception_from_callee Runtime1 stub}
+  0x00007fa33466700c: e8ef 5b3e 
+
+  0x00007fa334667010: ;   {external_word}
+  0x00007fa334667010: 0748 bfa7 | e15a 51a3 | 7f00 0048 
+
+  0x00007fa33466701c: ;   {runtime_call}
+  0x00007fa33466701c: 83e4 f0e8 | 3c4e 9c1c 
+
+  0x00007fa334667024: ;   {section_word}
+  0x00007fa334667024: f449 ba25 | 7066 34a3 | 7f00 0041 
+
+  0x00007fa334667030: ;   {runtime_call DeoptimizationBlob}
+  0x00007fa334667030: 52e9 6a42 | 3207 f4f4 
+[/MachCode]
+
+
+---------------  P R O C E S S  ---------------
+
+Threads class SMR info:
+_java_thread_list=0x00007fa34dc59af0, length=15, elements={
+0x00007fa34c019e80, 0x00007fa34c15c100, 0x00007fa34c15d680, 0x00007fa34c15ee20,
+0x00007fa34c160470, 0x00007fa34c161a20, 0x00007fa34c163570, 0x00007fa34c164c40,
+0x00007fa34c18b2a0, 0x00007fa34c18e1e0, 0x00007fa34c1d3080, 0x00007fa34c9461c0,
+0x00007fa34c956e80, 0x00007fa34ccd0720, 0x00007fa34dc58a60
+}
+
+Java Threads: ( => current thread )
+=>0x00007fa34c019e80 JavaThread "main"                              [_thread_in_vm, id=161689, stack(0x00007fa351b00000,0x00007fa351c00000) (1024K)]
+  0x00007fa34c15c100 JavaThread "Reference Handler"          daemon [_thread_blocked, id=161700, stack(0x00007fa2d6f00000,0x00007fa2d7000000) (1024K)]
+  0x00007fa34c15d680 JavaThread "Finalizer"                  daemon [_thread_blocked, id=161701, stack(0x00007fa2d6b00000,0x00007fa2d6c00000) (1024K)]
+  0x00007fa34c15ee20 JavaThread "Signal Dispatcher"          daemon [_thread_blocked, id=161702, stack(0x00007fa2d69ff000,0x00007fa2d6aff000) (1024K)]
+  0x00007fa34c160470 JavaThread "Service Thread"             daemon [_thread_blocked, id=161703, stack(0x00007fa2d68fe000,0x00007fa2d69fe000) (1024K)]
+  0x00007fa34c161a20 JavaThread "Monitor Deflation Thread"   daemon [_thread_blocked, id=161704, stack(0x00007fa2d67fd000,0x00007fa2d68fd000) (1024K)]
+  0x00007fa34c163570 JavaThread "C2 CompilerThread0"         daemon [_thread_in_native, id=161705, stack(0x00007fa2d66fc000,0x00007fa2d67fc000) (1024K)]
+  0x00007fa34c164c40 JavaThread "C1 CompilerThread0"         daemon [_thread_blocked, id=161706, stack(0x00007fa2d65fb000,0x00007fa2d66fb000) (1024K)]
+  0x00007fa34c18b2a0 JavaThread "Notification Thread"        daemon [_thread_blocked, id=161707, stack(0x00007fa2d64fa000,0x00007fa2d65fa000) (1024K)]
+  0x00007fa34c18e1e0 JavaThread "Common-Cleaner"             daemon [_thread_blocked, id=161708, stack(0x00007fa2d63f9000,0x00007fa2d64f9000) (1024K)]
+  0x00007fa34c1d3080 JavaThread "C2 CompilerThread1"         daemon [_thread_in_native, id=161709, stack(0x00007fa2d62f8000,0x00007fa2d63f8000) (1024K)]
+  0x00007fa34c9461c0 JavaThread "surefire-forkedjvm-stream-flusher" daemon [_thread_blocked, id=161710, stack(0x00007fa2d61f7000,0x00007fa2d62f7000) (1024K)]
+  0x00007fa34c956e80 JavaThread "surefire-forkedjvm-command-thread" daemon [_thread_in_native, id=161711, stack(0x00007fa2d60f6000,0x00007fa2d61f6000) (1024K)]
+  0x00007fa34ccd0720 JavaThread "C2 CompilerThread2"         daemon [_thread_blocked, id=161715, stack(0x00007fa2d5ff5000,0x00007fa2d60f5000) (1024K)]
+  0x00007fa34dc58a60 JavaThread "background-preinit"                [_thread_in_native, id=161723, stack(0x00007fa2d58ee000,0x00007fa2d59ee000) (1024K)]
+Total: 15
+
+Other Threads:
+  0x00007fa34c150c50 VMThread "VM Thread"                           [id=161699, stack(0x00007fa32c0f6000,0x00007fa32c1f6000) (1024K)]
+  0x00007fa34c13f410 WatcherThread "VM Periodic Task Thread"        [id=161698, stack(0x00007fa32c1f7000,0x00007fa32c2f7000) (1024K)]
+  0x00007fa34c080a90 WorkerThread "GC Thread#0"                     [id=161690, stack(0x00007fa32ef91000,0x00007fa32f091000) (1024K)]
+  0x000055671a345c20 WorkerThread "GC Thread#1"                     [id=161716, stack(0x00007fa2d5ef4000,0x00007fa2d5ff4000) (1024K)]
+  0x000055671a346660 WorkerThread "GC Thread#2"                     [id=161717, stack(0x00007fa2d5df3000,0x00007fa2d5ef3000) (1024K)]
+  0x000055671a347160 WorkerThread "GC Thread#3"                     [id=161718, stack(0x00007fa2d5cf2000,0x00007fa2d5df2000) (1024K)]
+  0x000055671a3480d0 WorkerThread "GC Thread#4"                     [id=161719, stack(0x00007fa2d5bf1000,0x00007fa2d5cf1000) (1024K)]
+  0x000055671a356d00 WorkerThread "GC Thread#5"                     [id=161721, stack(0x00007fa2d5af0000,0x00007fa2d5bf0000) (1024K)]
+  0x000055671a357680 WorkerThread "GC Thread#6"                     [id=161722, stack(0x00007fa2d59ef000,0x00007fa2d5aef000) (1024K)]
+  0x000055671a35bcd0 WorkerThread "GC Thread#7"                     [id=161724, stack(0x00007fa2d57ed000,0x00007fa2d58ed000) (1024K)]
+  0x00007fa34c091540 ConcurrentGCThread "G1 Main Marker"            [id=161691, stack(0x00007fa32ee90000,0x00007fa32ef90000) (1024K)]
+  0x00007fa34c0924f0 WorkerThread "G1 Conc#0"                       [id=161692, stack(0x00007fa32ed8f000,0x00007fa32ee8f000) (1024K)]
+  0x00007fa32068d0a0 WorkerThread "G1 Conc#1"                       [id=161725, stack(0x00007fa2d56ec000,0x00007fa2d57ec000) (1024K)]
+  0x00007fa34c1249e0 ConcurrentGCThread "G1 Refine#0"               [id=161693, stack(0x00007fa32c3f9000,0x00007fa32c4f9000) (1024K)]
+  0x00007fa34c1259b0 ConcurrentGCThread "G1 Service"                [id=161694, stack(0x00007fa32c2f8000,0x00007fa32c3f8000) (1024K)]
+Total: 15
+
+Threads with active compile tasks:
+C2 CompilerThread0  1780 2967   !   4       jdk.internal.loader.BuiltinClassLoader::loadClassOrNull (143 bytes)
+Total: 1
+
+VM state: not at safepoint (normal execution)
+
+VM Mutex/Monitor currently owned by a thread: None
+
+Heap address: 0x000000070b800000, size: 3912 MB, Compressed Oops mode: Zero based, Oop shift amount: 3
+
+CDS archive(s) mapped at: [0x00007fa2d7000000-0x00007fa2d7c9c000-0x00007fa2d7c9c000), size 13221888, SharedBaseAddress: 0x00007fa2d7000000, ArchiveRelocationMode: 1.
+Compressed class space mapped at: 0x00007fa2d8000000-0x00007fa318000000, reserved size: 1073741824
+Narrow klass base: 0x00007fa2d7000000, Narrow klass shift: 0, Narrow klass range: 0x100000000
+
+GC Precious Log:
+ CardTable entry size: 512
+ Card Set container configuration: InlinePtr #cards 4 size 8 Array Of Cards #cards 16 size 48 Howl #buckets 8 coarsen threshold 3686 Howl Bitmap #cards 512 size 80 coarsen threshold 460 Card regions per heap region 1 cards per card region 4096
+ CPUs: 8 total, 8 available
+ Memory: 15642M
+ Large Page Support: Disabled
+ NUMA Support: Disabled
+ Compressed Oops: Enabled (Zero based)
+ Heap Region Size: 2M
+ Heap Min Capacity: 8M
+ Heap Initial Capacity: 246M
+ Heap Max Capacity: 3912M
+ Pre-touch: Disabled
+ Parallel Workers: 8
+ Concurrent Workers: 2
+ Concurrent Refinement Workers: 8
+ Periodic GC: Disabled
+
+Heap:
+ garbage-first heap   total 55296K, used 22936K [0x000000070b800000, 0x0000000800000000)
+  region size 2048K, 8 young (16384K), 3 survivors (6144K)
+ Metaspace       used 23099K, committed 23552K, reserved 1114112K
+  class space    used 3157K, committed 3328K, reserved 1048576K
+
+Heap Regions: E=young(eden), S=young(survivor), O=old, HS=humongous(starts), HC=humongous(continues), CS=collection set, F=free, TAMS=top-at-mark-start, PB=parsable bottom
+|   0|0x000000070b800000, 0x000000070ba00000, 0x000000070ba00000|100%| O|  |TAMS 0x000000070b800000| PB 0x000000070b800000| Untracked 
+|   1|0x000000070ba00000, 0x000000070bc00000, 0x000000070bc00000|100%| O|  |TAMS 0x000000070ba00000| PB 0x000000070ba00000| Untracked 
+|   2|0x000000070bc00000, 0x000000070be00000, 0x000000070be00000|100%| O|  |TAMS 0x000000070bc00000| PB 0x000000070bc00000| Untracked 
+|   3|0x000000070be00000, 0x000000070bff7908, 0x000000070c000000| 98%| O|  |TAMS 0x000000070be00000| PB 0x000000070be00000| Untracked 
+|   4|0x000000070c000000, 0x000000070c000000, 0x000000070c200000|  0%| F|  |TAMS 0x000000070c000000| PB 0x000000070c000000| Untracked 
+|   5|0x000000070c200000, 0x000000070c200000, 0x000000070c400000|  0%| F|  |TAMS 0x000000070c200000| PB 0x000000070c200000| Untracked 
+|   6|0x000000070c400000, 0x000000070c400000, 0x000000070c600000|  0%| F|  |TAMS 0x000000070c400000| PB 0x000000070c400000| Untracked 
+|   7|0x000000070c600000, 0x000000070c600000, 0x000000070c800000|  0%| F|  |TAMS 0x000000070c600000| PB 0x000000070c600000| Untracked 
+|   8|0x000000070c800000, 0x000000070c800000, 0x000000070ca00000|  0%| F|  |TAMS 0x000000070c800000| PB 0x000000070c800000| Untracked 
+|   9|0x000000070ca00000, 0x000000070ca00000, 0x000000070cc00000|  0%| F|  |TAMS 0x000000070ca00000| PB 0x000000070ca00000| Untracked 
+|  10|0x000000070cc00000, 0x000000070cc00000, 0x000000070ce00000|  0%| F|  |TAMS 0x000000070cc00000| PB 0x000000070cc00000| Untracked 
+|  11|0x000000070ce00000, 0x000000070ce00000, 0x000000070d000000|  0%| F|  |TAMS 0x000000070ce00000| PB 0x000000070ce00000| Untracked 
+|  12|0x000000070d000000, 0x000000070d000000, 0x000000070d200000|  0%| F|  |TAMS 0x000000070d000000| PB 0x000000070d000000| Untracked 
+|  13|0x000000070d200000, 0x000000070d200000, 0x000000070d400000|  0%| F|  |TAMS 0x000000070d200000| PB 0x000000070d200000| Untracked 
+|  14|0x000000070d400000, 0x000000070d400000, 0x000000070d600000|  0%| F|  |TAMS 0x000000070d400000| PB 0x000000070d400000| Untracked 
+|  15|0x000000070d600000, 0x000000070d600000, 0x000000070d800000|  0%| F|  |TAMS 0x000000070d600000| PB 0x000000070d600000| Untracked 
+|  16|0x000000070d800000, 0x000000070d800000, 0x000000070da00000|  0%| F|  |TAMS 0x000000070d800000| PB 0x000000070d800000| Untracked 
+|  17|0x000000070da00000, 0x000000070da00000, 0x000000070dc00000|  0%| F|  |TAMS 0x000000070da00000| PB 0x000000070da00000| Untracked 
+|  18|0x000000070dc00000, 0x000000070de00000, 0x000000070de00000|100%| E|  |TAMS 0x000000070dc00000| PB 0x000000070dc00000| Complete 
+|  19|0x000000070de00000, 0x000000070e000000, 0x000000070e000000|100%| E|CS|TAMS 0x000000070de00000| PB 0x000000070de00000| Complete 
+|  20|0x000000070e000000, 0x000000070e200000, 0x000000070e200000|100%| E|CS|TAMS 0x000000070e000000| PB 0x000000070e000000| Complete 
+|  21|0x000000070e200000, 0x000000070e400000, 0x000000070e400000|100%| E|CS|TAMS 0x000000070e200000| PB 0x000000070e200000| Complete 
+| 101|0x0000000718200000, 0x0000000718361f70, 0x0000000718400000| 69%| S|CS|TAMS 0x0000000718200000| PB 0x0000000718200000| Complete 
+| 104|0x0000000718800000, 0x0000000718a00000, 0x0000000718a00000|100%| S|CS|TAMS 0x0000000718800000| PB 0x0000000718800000| Complete 
+| 105|0x0000000718a00000, 0x0000000718c00000, 0x0000000718c00000|100%| S|CS|TAMS 0x0000000718a00000| PB 0x0000000718a00000| Complete 
+| 122|0x000000071ac00000, 0x000000071ae00000, 0x000000071ae00000|100%| E|CS|TAMS 0x000000071ac00000| PB 0x000000071ac00000| Complete 
+|1955|0x00000007ffe00000, 0x00000007fff0c858, 0x0000000800000000| 52%| O|Cm|TAMS 0x00000007ffe00000| PB 0x00000007ffe00000| Complete 
+
+Card table byte_map: [0x00007fa332db1000,0x00007fa333555000] _byte_map_base: 0x00007fa32f555000
+
+Marking Bits: (CMBitMap*) 0x00007fa34c0815d0
+ Bits: [0x00007fa32f091000, 0x00007fa332db1000)
+
+Polling page: 0x00007fa351e6e000
+
+Metaspace:
+
+Usage:
+  Non-class:     19.50 MB used.
+      Class:      3.08 MB used.
+       Both:     22.59 MB used.
+
+Virtual space:
+  Non-class space:       64.00 MB reserved,      19.75 MB ( 31%) committed,  1 nodes.
+      Class space:        1.00 GB reserved,       3.25 MB ( <1%) committed,  1 nodes.
+             Both:        1.06 GB reserved,      23.00 MB (  2%) committed. 
+
+Chunk freelists:
+   Non-Class:  11.88 MB
+       Class:  12.77 MB
+        Both:  24.64 MB
+
+MaxMetaspaceSize: unlimited
+CompressedClassSpaceSize: 1.00 GB
+Initial GC threshold: 21.00 MB
+Current GC threshold: 35.12 MB
+CDS: on
+ - commit_granule_bytes: 65536.
+ - commit_granule_words: 8192.
+ - virtual_space_node_default_size: 8388608.
+ - enlarge_chunks_in_place: 1.
+ - use_allocation_guard: 0.
+
+
+Internal statistics:
+
+num_allocs_failed_limit: 5.
+num_arena_births: 568.
+num_arena_deaths: 0.
+num_vsnodes_births: 2.
+num_vsnodes_deaths: 0.
+num_space_committed: 368.
+num_space_uncommitted: 0.
+num_chunks_returned_to_freelist: 5.
+num_chunks_taken_from_freelist: 1427.
+num_chunk_merges: 5.
+num_chunk_splits: 911.
+num_chunks_enlarged: 600.
+num_inconsistent_stats: 0.
+
+CodeHeap 'non-profiled nmethods': size=120028Kb used=1481Kb max_used=1481Kb free=118546Kb
+ bounds [0x00007fa33bec9000, 0x00007fa33c139000, 0x00007fa343400000]
+CodeHeap 'profiled nmethods': size=120028Kb used=5518Kb max_used=5518Kb free=114509Kb
+ bounds [0x00007fa334400000, 0x00007fa334970000, 0x00007fa33b937000]
+CodeHeap 'non-nmethods': size=5704Kb used=1446Kb max_used=1506Kb free=4257Kb
+ bounds [0x00007fa33b937000, 0x00007fa33bba7000, 0x00007fa33bec9000]
+CodeCache: size=245760Kb, used=8445Kb, max_used=8505Kb, free=237312Kb
+ total_blobs=3580, nmethods=3055, adapters=430, full_count=0
+Compilation: enabled, stopped_count=0, restarted_count=0
+
+Compilation events (20 events):
+Event: 1.762 Thread 0x00007fa34c164c40 3040       1       java.nio.file.FileTreeWalker$DirectoryNode::skipped (5 bytes)
+Event: 1.762 Thread 0x00007fa34c164c40 nmethod 3040 0x00007fa33c035410 code [0x00007fa33c0355a0, 0x00007fa33c035668]
+Event: 1.762 Thread 0x00007fa34c164c40 3041       1       java.nio.file.FileTreeWalker$DirectoryNode::iterator (5 bytes)
+Event: 1.762 Thread 0x00007fa34c164c40 nmethod 3041 0x00007fa33c035710 code [0x00007fa33c0358a0, 0x00007fa33c035968]
+Event: 1.762 Thread 0x00007fa34c164c40 3042       1       java.nio.file.FileTreeWalker$Event::type (5 bytes)
+Event: 1.762 Thread 0x00007fa34c164c40 nmethod 3042 0x00007fa33c035a10 code [0x00007fa33c035ba0, 0x00007fa33c035c68]
+Event: 1.762 Thread 0x00007fa34c164c40 3043       1       org.springframework.core.io.support.PathMatchingResourcePatternResolver::getPathMatcher (5 bytes)
+Event: 1.762 Thread 0x00007fa34c164c40 nmethod 3043 0x00007fa33c035d10 code [0x00007fa33c035ea0, 0x00007fa33c035f68]
+Event: 1.762 Thread 0x00007fa34c164c40 3045       3       java.nio.file.FileTreeIterator::fetchNextIfNeeded (65 bytes)
+Event: 1.763 Thread 0x00007fa34c164c40 nmethod 3045 0x00007fa33495a290 code [0x00007fa33495a480, 0x00007fa33495a950]
+Event: 1.763 Thread 0x00007fa34c164c40 3047       3       sun.nio.fs.UnixDirectoryStream::readLock (8 bytes)
+Event: 1.763 Thread 0x00007fa34c164c40 nmethod 3047 0x00007fa33495ab10 code [0x00007fa33495aca0, 0x00007fa33495ade0]
+Event: 1.763 Thread 0x00007fa34c164c40 3048       3       sun.nio.fs.UnixNativeDispatcher::copyToNativeBuffer (49 bytes)
+Event: 1.763 Thread 0x00007fa34c164c40 nmethod 3048 0x00007fa33495ae90 code [0x00007fa33495b0a0, 0x00007fa33495b528]
+Event: 1.763 Thread 0x00007fa34c164c40 3052       3       java.util.ArrayDeque::peek (5 bytes)
+Event: 1.763 Thread 0x00007fa34c164c40 nmethod 3052 0x00007fa33495b710 code [0x00007fa33495b8c0, 0x00007fa33495bb30]
+Event: 1.763 Thread 0x00007fa34c164c40 3053       3       java.util.HashMap::put (13 bytes)
+Event: 1.763 Thread 0x00007fa34c164c40 nmethod 3053 0x00007fa33495bc90 code [0x00007fa33495be60, 0x00007fa33495c160]
+Event: 1.763 Thread 0x00007fa34c164c40 3054       3       org.springframework.util.StringUtils::cleanPath (346 bytes)
+Event: 1.766 Thread 0x00007fa34ccd0720 nmethod 3037 0x00007fa33c036010 code [0x00007fa33c0361a0, 0x00007fa33c0364c8]
+
+GC Heap History (6 events):
+Event: 0.359 GC heap before
+{Heap before GC invocations=0 (full 0):
+ garbage-first heap   total 253952K, used 21554K [0x000000070b800000, 0x0000000800000000)
+  region size 2048K, 11 young (22528K), 0 survivors (0K)
+ Metaspace       used 4528K, committed 4672K, reserved 1114112K
+  class space    used 490K, committed 576K, reserved 1048576K
+}
+Event: 0.363 GC heap after
+{Heap after GC invocations=1 (full 0):
+ garbage-first heap   total 253952K, used 9030K [0x000000070b800000, 0x0000000800000000)
+  region size 2048K, 2 young (4096K), 2 survivors (4096K)
+ Metaspace       used 4528K, committed 4672K, reserved 1114112K
+  class space    used 490K, committed 576K, reserved 1048576K
+}
+Event: 1.163 GC heap before
+{Heap before GC invocations=1 (full 0):
+ garbage-first heap   total 253952K, used 41798K [0x000000070b800000, 0x0000000800000000)
+  region size 2048K, 19 young (38912K), 2 survivors (4096K)
+ Metaspace       used 12533K, committed 12864K, reserved 1114112K
+  class space    used 1585K, committed 1728K, reserved 1048576K
+}
+Event: 1.168 GC heap after
+{Heap after GC invocations=2 (full 0):
+ garbage-first heap   total 253952K, used 12023K [0x000000070b800000, 0x0000000800000000)
+  region size 2048K, 2 young (4096K), 2 survivors (4096K)
+ Metaspace       used 12533K, committed 12864K, reserved 1114112K
+  class space    used 1585K, committed 1728K, reserved 1048576K
+}
+Event: 1.698 GC heap before
+{Heap before GC invocations=2 (full 0):
+ garbage-first heap   total 253952K, used 44791K [0x000000070b800000, 0x0000000800000000)
+  region size 2048K, 19 young (38912K), 2 survivors (4096K)
+ Metaspace       used 21084K, committed 21504K, reserved 1114112K
+  class space    used 2878K, committed 3072K, reserved 1048576K
+}
+Event: 1.702 GC heap after
+{Heap after GC invocations=3 (full 0):
+ garbage-first heap   total 253952K, used 14744K [0x000000070b800000, 0x0000000800000000)
+  region size 2048K, 3 young (6144K), 3 survivors (6144K)
+ Metaspace       used 21084K, committed 21504K, reserved 1114112K
+  class space    used 2878K, committed 3072K, reserved 1048576K
+}
+
+Dll operation events (16 events):
+Event: 0.001 Attempting to load shared library /usr/lib/jvm/java-21-openjdk/lib/libjava.so
+Event: 0.001 Loaded shared library /usr/lib/jvm/java-21-openjdk/lib/libjava.so
+Event: 0.020 Attempting to load shared library /usr/lib/jvm/java-21-openjdk/lib/libjsvml.so
+Event: 0.020 Loaded shared library /usr/lib/jvm/java-21-openjdk/lib/libjsvml.so
+Event: 0.024 Attempting to load shared library /usr/lib/jvm/java-21-openjdk/lib/libnio.so
+Event: 0.024 Loaded shared library /usr/lib/jvm/java-21-openjdk/lib/libnio.so
+Event: 0.027 Attempting to load shared library /usr/lib/jvm/java-21-openjdk/lib/libzip.so
+Event: 0.027 Loaded shared library /usr/lib/jvm/java-21-openjdk/lib/libzip.so
+Event: 0.065 Attempting to load shared library /usr/lib/jvm/java-21-openjdk/lib/libmanagement.so
+Event: 0.065 Loaded shared library /usr/lib/jvm/java-21-openjdk/lib/libmanagement.so
+Event: 0.067 Attempting to load shared library /usr/lib/jvm/java-21-openjdk/lib/libmanagement_ext.so
+Event: 0.068 Loaded shared library /usr/lib/jvm/java-21-openjdk/lib/libmanagement_ext.so
+Event: 0.085 Attempting to load shared library /usr/lib/jvm/java-21-openjdk/lib/libjimage.so
+Event: 0.085 Loaded shared library /usr/lib/jvm/java-21-openjdk/lib/libjimage.so
+Event: 1.150 Attempting to load shared library /usr/lib/jvm/java-21-openjdk/lib/libnet.so
+Event: 1.150 Loaded shared library /usr/lib/jvm/java-21-openjdk/lib/libnet.so
+
+Deoptimization events (20 events):
+Event: 1.732 Thread 0x00007fa34c019e80 Uncommon trap: trap_request=0xffffffc6 fr.pc=0x00007fa33bf61d38 relative=0x0000000000000358
+Event: 1.732 Thread 0x00007fa34c019e80 Uncommon trap: reason=bimorphic_or_optimized_type_check action=maybe_recompile pc=0x00007fa33bf61d38 method=java.util.HashMap.getNode(Ljava/lang/Object;)Ljava/util/HashMap$Node; @ 128 c2
+Event: 1.732 Thread 0x00007fa34c019e80 DEOPT PACKING pc=0x00007fa33bf61d38 sp=0x00007fa351bfa3b0
+Event: 1.732 Thread 0x00007fa34c019e80 DEOPT UNPACKING pc=0x00007fa33b98af99 sp=0x00007fa351bfa2d8 mode 2
+Event: 1.753 Thread 0x00007fa34dc58a60 Uncommon trap: trap_request=0xffffff45 fr.pc=0x00007fa33bfc2c90 relative=0x00000000000002d0
+Event: 1.753 Thread 0x00007fa34dc58a60 Uncommon trap: reason=unstable_if action=reinterpret pc=0x00007fa33bfc2c90 method=java.util.concurrent.ConcurrentHashMap.get(Ljava/lang/Object;)Ljava/lang/Object; @ 76 c2
+Event: 1.753 Thread 0x00007fa34dc58a60 DEOPT PACKING pc=0x00007fa33bfc2c90 sp=0x00007fa2d59eb420
+Event: 1.753 Thread 0x00007fa34dc58a60 DEOPT UNPACKING pc=0x00007fa33b98af99 sp=0x00007fa2d59eb3b8 mode 2
+Event: 1.756 Thread 0x00007fa34dc58a60 Uncommon trap: trap_request=0xffffff45 fr.pc=0x00007fa33c02711c relative=0x00000000000008fc
+Event: 1.756 Thread 0x00007fa34dc58a60 Uncommon trap: reason=unstable_if action=reinterpret pc=0x00007fa33c02711c method=java.util.HashMap.putVal(ILjava/lang/Object;Ljava/lang/Object;ZZ)Ljava/lang/Object; @ 206 c2
+Event: 1.756 Thread 0x00007fa34dc58a60 DEOPT PACKING pc=0x00007fa33c02711c sp=0x00007fa2d59ec190
+Event: 1.756 Thread 0x00007fa34dc58a60 DEOPT UNPACKING pc=0x00007fa33b98af99 sp=0x00007fa2d59ec0b8 mode 2
+Event: 1.756 Thread 0x00007fa34dc58a60 Uncommon trap: trap_request=0xffffffde fr.pc=0x00007fa33bf73ed4 relative=0x0000000000000374
+Event: 1.756 Thread 0x00007fa34dc58a60 Uncommon trap: reason=class_check action=maybe_recompile pc=0x00007fa33bf73ed4 method=java.lang.reflect.Executable.declaredAnnotations()Ljava/util/Map; @ 23 c2
+Event: 1.756 Thread 0x00007fa34dc58a60 DEOPT PACKING pc=0x00007fa33bf73ed4 sp=0x00007fa2d59ebf50
+Event: 1.756 Thread 0x00007fa34dc58a60 DEOPT UNPACKING pc=0x00007fa33b98af99 sp=0x00007fa2d59ebee8 mode 2
+Event: 1.759 Thread 0x00007fa34c019e80 Uncommon trap: trap_request=0xffffff45 fr.pc=0x00007fa33c025e44 relative=0x00000000000005c4
+Event: 1.759 Thread 0x00007fa34c019e80 Uncommon trap: reason=unstable_if action=reinterpret pc=0x00007fa33c025e44 method=java.util.regex.Matcher.search(I)Z @ 30 c2
+Event: 1.759 Thread 0x00007fa34c019e80 DEOPT PACKING pc=0x00007fa33c025e44 sp=0x00007fa351bf9d30
+Event: 1.759 Thread 0x00007fa34c019e80 DEOPT UNPACKING pc=0x00007fa33b98af99 sp=0x00007fa351bf9d20 mode 2
+
+Classes loaded (20 events):
+Event: 1.747 Loading class sun/reflect/annotation/TypeAnnotation$LocationInfo$Location
+Event: 1.747 Loading class sun/reflect/annotation/TypeAnnotation$LocationInfo$Location done
+Event: 1.747 Loading class sun/reflect/annotation/AnnotatedTypeFactory
+Event: 1.747 Loading class sun/reflect/annotation/AnnotatedTypeFactory done
+Event: 1.747 Loading class sun/reflect/annotation/AnnotatedTypeFactory$AnnotatedTypeBaseImpl
+Event: 1.747 Loading class sun/reflect/annotation/AnnotatedTypeFactory$AnnotatedTypeBaseImpl done
+Event: 1.747 Loading class java/lang/reflect/AnnotatedParameterizedType
+Event: 1.747 Loading class java/lang/reflect/AnnotatedParameterizedType done
+Event: 1.747 Loading class java/lang/reflect/AnnotatedArrayType
+Event: 1.747 Loading class java/lang/reflect/AnnotatedArrayType done
+Event: 1.752 Loading class jdk/internal/vm/annotation/IntrinsicCandidate
+Event: 1.752 Loading class jdk/internal/vm/annotation/IntrinsicCandidate done
+Event: 1.754 Loading class sun/reflect/annotation/AnnotatedTypeFactory$AnnotatedParameterizedTypeImpl
+Event: 1.755 Loading class sun/reflect/annotation/AnnotatedTypeFactory$AnnotatedParameterizedTypeImpl done
+Event: 1.755 Loading class sun/reflect/annotation/AnnotatedTypeFactory$AnnotatedWildcardTypeImpl
+Event: 1.755 Loading class java/lang/reflect/AnnotatedWildcardType
+Event: 1.755 Loading class java/lang/reflect/AnnotatedWildcardType done
+Event: 1.755 Loading class sun/reflect/annotation/AnnotatedTypeFactory$AnnotatedWildcardTypeImpl done
+Event: 1.755 Loading class sun/reflect/misc/ReflectUtil
+Event: 1.755 Loading class sun/reflect/misc/ReflectUtil done
+
+Classes unloaded (0 events):
+No events
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (20 events):
+Event: 1.349 Thread 0x00007fa34c019e80 Exception <a 'java/lang/NoSuchMethodError'{0x000000071a4cd4a8}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.invokeSpecial(java.lang.Object, java.lang.Object, int, java.lang.Object, java.lang.Object)'> (0x000000071a4cd4a8) 
+thrown [/usr/src/debug/java21-openjdk/jdk21u-jdk-21.0.13.1-2/src/hotspot/share/interpreter/linkResolver.cpp, line 772]
+Event: 1.350 Thread 0x00007fa34c019e80 Exception <a 'java/lang/NoSuchMethodError'{0x000000071a4d1388}: 'java.lang.Object java.lang.invoke.DelegatingMethodHandle$Holder.delegate(java.lang.Object, int, java.lang.Object, java.lang.Object)'> (0x000000071a4d1388) 
+thrown [/usr/src/debug/java21-openjdk/jdk21u-jdk-21.0.13.1-2/src/hotspot/share/interpreter/linkResolver.cpp, line 772]
+Event: 1.351 Thread 0x00007fa34c019e80 Exception <a 'java/lang/NoSuchMethodError'{0x000000071a4e0988}: 'int java.lang.invoke.Invokers$Holder.linkToTargetMethod(java.lang.Object, java.lang.Object, java.lang.Object)'> (0x000000071a4e0988) 
+thrown [/usr/src/debug/java21-openjdk/jdk21u-jdk-21.0.13.1-2/src/hotspot/share/interpreter/linkResolver.cpp, line 772]
+Event: 1.389 Thread 0x00007fa34c019e80 Exception <a 'java/lang/NoSuchMethodError'{0x000000071a285e10}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.invokeInterface(java.lang.Object, java.lang.Object, java.lang.Object)'> (0x000000071a285e10) 
+thrown [/usr/src/debug/java21-openjdk/jdk21u-jdk-21.0.13.1-2/src/hotspot/share/interpreter/linkResolver.cpp, line 772]
+Event: 1.413 Thread 0x00007fa34c019e80 Exception <a 'java/lang/IncompatibleClassChangeError'{0x000000071a395e10}: Found class java.lang.Object, but interface was expected> (0x000000071a395e10) 
+thrown [/usr/src/debug/java21-openjdk/jdk21u-jdk-21.0.13.1-2/src/hotspot/share/interpreter/linkResolver.cpp, line 840]
+Event: 1.420 Thread 0x00007fa34c019e80 Exception <a 'sun/nio/fs/UnixException'{0x000000071a3db698}> (0x000000071a3db698) 
+thrown [/usr/src/debug/java21-openjdk/jdk21u-jdk-21.0.13.1-2/src/hotspot/share/prims/jni.cpp, line 520]
+Event: 1.470 Thread 0x00007fa34c019e80 Exception <a 'java/lang/NoSuchMethodError'{0x000000071a1b58d0}: 'java.lang.Object java.lang.invoke.Invokers$Holder.invokeExact_MT(java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object)'> (0x000000071a1b58d0) 
+thrown [/usr/src/debug/java21-openjdk/jdk21u-jdk-21.0.13.1-2/src/hotspot/share/interpreter/linkResolver.cpp, line 772]
+Event: 1.475 Thread 0x00007fa34c019e80 Exception <a 'java/lang/NoSuchMethodError'{0x0000000719e08410}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.newInvokeSpecial(java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object, int)'> (0x0000000719e08410) 
+thrown [/usr/src/debug/java21-openjdk/jdk21u-jdk-21.0.13.1-2/src/hotspot/share/interpreter/linkResolver.cpp, line 772]
+Event: 1.475 Thread 0x00007fa34c019e80 Exception <a 'java/lang/NoSuchMethodError'{0x0000000719e0ce38}: 'java.lang.Object java.lang.invoke.Invokers$Holder.linkToTargetMethod(java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object, int, java.lang.Object)'> (0x0000000719e0ce38) 
+thrown [/usr/src/debug/java21-openjdk/jdk21u-jdk-21.0.13.1-2/src/hotspot/share/interpreter/linkResolver.cpp, line 772]
+Event: 1.494 Thread 0x00007fa34c019e80 Exception <a 'java/lang/NoSuchMethodError'{0x0000000719f38378}: 'void java.lang.invoke.DirectMethodHandle$Holder.invokeStatic(java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object)'> (0x0000000719f38378) 
+thrown [/usr/src/debug/java21-openjdk/jdk21u-jdk-21.0.13.1-2/src/hotspot/share/interpreter/linkResolver.cpp, line 772]
+Event: 1.507 Thread 0x00007fa34c019e80 Exception <a 'java/lang/NoSuchMethodError'{0x0000000719f99d90}: 'java.lang.Object java.lang.invoke.Invokers$Holder.invoke_MT(java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object)'> (0x0000000719f99d90) 
+thrown [/usr/src/debug/java21-openjdk/jdk21u-jdk-21.0.13.1-2/src/hotspot/share/interpreter/linkResolver.cpp, line 772]
+Event: 1.516 Thread 0x00007fa34c019e80 Exception <a 'java/lang/NoSuchMethodError'{0x0000000719c2a300}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.newInvokeSpecial(java.lang.Object, java.lang.Object, java.lang.Object, int, java.lang.Object)'> (0x0000000719c2a300) 
+thrown [/usr/src/debug/java21-openjdk/jdk21u-jdk-21.0.13.1-2/src/hotspot/share/interpreter/linkResolver.cpp, line 772]
+Event: 1.516 Thread 0x00007fa34c019e80 Exception <a 'java/lang/NoSuchMethodError'{0x0000000719c2e7d8}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.invokeSpecial(java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object, int, java.lang.Object)'> (0x0000000719c2e7d8) 
+thrown [/usr/src/debug/java21-openjdk/jdk21u-jdk-21.0.13.1-2/src/hotspot/share/interpreter/linkResolver.cpp, line 772]
+Event: 1.516 Thread 0x00007fa34c019e80 Exception <a 'java/lang/NoSuchMethodError'{0x0000000719c32868}: 'java.lang.Object java.lang.invoke.Invokers$Holder.linkToTargetMethod(java.lang.Object, java.lang.Object, int, java.lang.Object, java.lang.Object)'> (0x0000000719c32868) 
+thrown [/usr/src/debug/java21-openjdk/jdk21u-jdk-21.0.13.1-2/src/hotspot/share/interpreter/linkResolver.cpp, line 772]
+Event: 1.517 Thread 0x00007fa34c019e80 Exception <a 'java/lang/NoSuchMethodError'{0x0000000719c410f8}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.newInvokeSpecial(java.lang.Object, int, java.lang.Object)'> (0x0000000719c410f8) 
+thrown [/usr/src/debug/java21-openjdk/jdk21u-jdk-21.0.13.1-2/src/hotspot/share/interpreter/linkResolver.cpp, line 772]
+Event: 1.559 Thread 0x00007fa34c019e80 Exception <a 'java/lang/NoSuchMethodError'{0x0000000719dc6810}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.invokeStaticInit(java.lang.Object, int, java.lang.Object)'> (0x0000000719dc6810) 
+thrown [/usr/src/debug/java21-openjdk/jdk21u-jdk-21.0.13.1-2/src/hotspot/share/interpreter/linkResolver.cpp, line 772]
+Event: 1.606 Thread 0x00007fa34c019e80 Implicit null exception at 0x00007fa33bfc8bd0 to 0x00007fa33bfc9038
+Event: 1.606 Thread 0x00007fa34c019e80 Implicit null exception at 0x00007fa33c0101b5 to 0x00007fa33c010a9c
+Event: 1.606 Thread 0x00007fa34c019e80 Exception <a 'java/lang/NoSuchMethodError'{0x00000007198c40c0}: 'java.lang.reflect.Field[] java.lang.Class.getDeclaredFields(java.lang.Class)'> (0x00000007198c40c0) 
+thrown [/usr/src/debug/java21-openjdk/jdk21u-jdk-21.0.13.1-2/src/hotspot/share/interpreter/linkResolver.cpp, line 772]
+Event: 1.615 Thread 0x00007fa34c019e80 Exception <a 'java/lang/IncompatibleClassChangeError'{0x000000071991aa70}: Found class java.lang.Object, but interface was expected> (0x000000071991aa70) 
+thrown [/usr/src/debug/java21-openjdk/jdk21u-jdk-21.0.13.1-2/src/hotspot/share/interpreter/linkResolver.cpp, line 840]
+
+ZGC Phase Switch (0 events):
+No events
+
+VM Operations (20 events):
+Event: 1.559 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize)
+Event: 1.559 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize) done
+Event: 1.596 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize)
+Event: 1.596 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize) done
+Event: 1.678 Executing safepoint VM operation: ICBufferFull
+Event: 1.678 Executing safepoint VM operation: ICBufferFull done
+Event: 1.684 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize)
+Event: 1.684 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize) done
+Event: 1.698 Executing safepoint VM operation: CollectForMetadataAllocation (Metadata GC Threshold)
+Event: 1.702 Executing safepoint VM operation: CollectForMetadataAllocation (Metadata GC Threshold) done
+Event: 1.703 Executing safepoint VM operation: CollectForMetadataAllocation (Metadata GC Threshold)
+Event: 1.703 Executing safepoint VM operation: CollectForMetadataAllocation (Metadata GC Threshold) done
+Event: 1.705 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize)
+Event: 1.705 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize) done
+Event: 1.711 Executing safepoint VM operation: G1PauseRemark
+Event: 1.713 Executing safepoint VM operation: G1PauseRemark done
+Event: 1.716 Executing safepoint VM operation: G1PauseCleanup
+Event: 1.716 Executing safepoint VM operation: G1PauseCleanup done
+Event: 1.741 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize)
+Event: 1.741 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize) done
+
+Memory protections (15 events):
+Event: 0.001 Protecting memory [0x00007fa351b00000,0x00007fa351b04000] with protection modes 0
+Event: 0.018 Protecting memory [0x00007fa2d6f00000,0x00007fa2d6f04000] with protection modes 0
+Event: 0.018 Protecting memory [0x00007fa2d6b00000,0x00007fa2d6b04000] with protection modes 0
+Event: 0.018 Protecting memory [0x00007fa2d69ff000,0x00007fa2d6a03000] with protection modes 0
+Event: 0.018 Protecting memory [0x00007fa2d68fe000,0x00007fa2d6902000] with protection modes 0
+Event: 0.019 Protecting memory [0x00007fa2d67fd000,0x00007fa2d6801000] with protection modes 0
+Event: 0.019 Protecting memory [0x00007fa2d66fc000,0x00007fa2d6700000] with protection modes 0
+Event: 0.019 Protecting memory [0x00007fa2d65fb000,0x00007fa2d65ff000] with protection modes 0
+Event: 0.022 Protecting memory [0x00007fa2d64fa000,0x00007fa2d64fe000] with protection modes 0
+Event: 0.023 Protecting memory [0x00007fa2d63f9000,0x00007fa2d63fd000] with protection modes 0
+Event: 0.038 Protecting memory [0x00007fa2d62f8000,0x00007fa2d62fc000] with protection modes 0
+Event: 0.140 Protecting memory [0x00007fa2d61f7000,0x00007fa2d61fb000] with protection modes 0
+Event: 0.147 Protecting memory [0x00007fa2d60f6000,0x00007fa2d60fa000] with protection modes 0
+Event: 0.314 Protecting memory [0x00007fa2d5ff5000,0x00007fa2d5ff9000] with protection modes 0
+Event: 1.603 Protecting memory [0x00007fa2d58ee000,0x00007fa2d58f2000] with protection modes 0
+
+Nmethod flushes (0 events):
+No events
+
+Events (15 events):
+Event: 0.012 Thread 0x00007fa34c019e80 Thread added: 0x00007fa34c019e80
+Event: 0.018 Thread 0x00007fa34c019e80 Thread added: 0x00007fa34c15c100
+Event: 0.018 Thread 0x00007fa34c019e80 Thread added: 0x00007fa34c15d680
+Event: 0.018 Thread 0x00007fa34c019e80 Thread added: 0x00007fa34c15ee20
+Event: 0.018 Thread 0x00007fa34c019e80 Thread added: 0x00007fa34c160470
+Event: 0.019 Thread 0x00007fa34c019e80 Thread added: 0x00007fa34c161a20
+Event: 0.019 Thread 0x00007fa34c019e80 Thread added: 0x00007fa34c163570
+Event: 0.019 Thread 0x00007fa34c019e80 Thread added: 0x00007fa34c164c40
+Event: 0.022 Thread 0x00007fa34c019e80 Thread added: 0x00007fa34c18b2a0
+Event: 0.022 Thread 0x00007fa34c019e80 Thread added: 0x00007fa34c18e1e0
+Event: 0.037 Thread 0x00007fa34c164c40 Thread added: 0x00007fa34c1d3080
+Event: 0.140 Thread 0x00007fa34c019e80 Thread added: 0x00007fa34c9461c0
+Event: 0.147 Thread 0x00007fa34c019e80 Thread added: 0x00007fa34c956e80
+Event: 0.314 Thread 0x00007fa34c164c40 Thread added: 0x00007fa34ccd0720
+Event: 1.603 Thread 0x00007fa34c019e80 Thread added: 0x00007fa34dc58a60
+
+
+Dynamic libraries:
+70b800000-70e400000 rw-p 00000000 00:00 0 
+70e400000-718200000 ---p 00000000 00:00 0 
+718200000-718400000 rw-p 00000000 00:00 0 
+718400000-718800000 ---p 00000000 00:00 0 
+718800000-718c00000 rw-p 00000000 00:00 0 
+718c00000-71ac00000 ---p 00000000 00:00 0 
+71ac00000-71ae00000 rw-p 00000000 00:00 0 
+71ae00000-7ffe00000 ---p 00000000 00:00 0 
+7ffe00000-7fff0d000 rw-p 00cdb000 103:03 9970617                         /usr/lib/jvm/java-21-openjdk/lib/server/classes.jsa
+7fff0d000-800000000 rw-p 00000000 00:00 0 
+55670bb62000-55670bb63000 r--p 00000000 103:03 9970343                   /usr/lib/jvm/java-21-openjdk/bin/java
+55670bb63000-55670bb64000 r-xp 00001000 103:03 9970343                   /usr/lib/jvm/java-21-openjdk/bin/java
+55670bb64000-55670bb65000 r--p 00002000 103:03 9970343                   /usr/lib/jvm/java-21-openjdk/bin/java
+55670bb65000-55670bb66000 r--p 00002000 103:03 9970343                   /usr/lib/jvm/java-21-openjdk/bin/java
+55670bb66000-55670bb67000 rw-p 00003000 103:03 9970343                   /usr/lib/jvm/java-21-openjdk/bin/java
+55671a327000-55671a36e000 rw-p 00000000 00:00 0                          [heap]
+7fa2cc000000-7fa2cc400000 rw-p 00000000 00:00 0 
+7fa2cc400000-7fa2ccb00000 rw-p 00000000 00:00 0 
+7fa2ccb00000-7fa2ccc00000 rw-p 00000000 00:00 0 
+7fa2ccc00000-7fa2ccf00000 rw-p 00000000 00:00 0 
+7fa2ccf00000-7fa2ccfa0000 rw-p 00000000 00:00 0 
+7fa2ccfa0000-7fa2cd000000 ---p 00000000 00:00 0 
+7fa2cd000000-7fa2cd430000 rw-p 00000000 00:00 0 
+7fa2cd430000-7fa2d0000000 ---p 00000000 00:00 0 
+7fa2d0000000-7fa2d0021000 rw-p 00000000 00:00 0 
+7fa2d0021000-7fa2d4000000 ---p 00000000 00:00 0 
+7fa2d56eb000-7fa2d58ee000 rw-p 00000000 00:00 0 
+7fa2d58ee000-7fa2d58f2000 ---p 00000000 00:00 0 
+7fa2d58f2000-7fa2d5ff5000 rw-p 00000000 00:00 0 
+7fa2d5ff5000-7fa2d5ff9000 ---p 00000000 00:00 0 
+7fa2d5ff9000-7fa2d60f6000 rw-p 00000000 00:00 0 
+7fa2d60f6000-7fa2d60fa000 ---p 00000000 00:00 0 
+7fa2d60fa000-7fa2d61f7000 rw-p 00000000 00:00 0 
+7fa2d61f7000-7fa2d61fb000 ---p 00000000 00:00 0 
+7fa2d61fb000-7fa2d62f8000 rw-p 00000000 00:00 0 
+7fa2d62f8000-7fa2d62fc000 ---p 00000000 00:00 0 
+7fa2d62fc000-7fa2d63f9000 rw-p 00000000 00:00 0 
+7fa2d63f9000-7fa2d63fd000 ---p 00000000 00:00 0 
+7fa2d63fd000-7fa2d64fa000 rw-p 00000000 00:00 0 
+7fa2d64fa000-7fa2d64fe000 ---p 00000000 00:00 0 
+7fa2d64fe000-7fa2d65fb000 rw-p 00000000 00:00 0 
+7fa2d65fb000-7fa2d65ff000 ---p 00000000 00:00 0 
+7fa2d65ff000-7fa2d66fc000 rw-p 00000000 00:00 0 
+7fa2d66fc000-7fa2d6700000 ---p 00000000 00:00 0 
+7fa2d6700000-7fa2d67fd000 rw-p 00000000 00:00 0 
+7fa2d67fd000-7fa2d6801000 ---p 00000000 00:00 0 
+7fa2d6801000-7fa2d68fe000 rw-p 00000000 00:00 0 
+7fa2d68fe000-7fa2d6902000 ---p 00000000 00:00 0 
+7fa2d6902000-7fa2d69ff000 rw-p 00000000 00:00 0 
+7fa2d69ff000-7fa2d6a03000 ---p 00000000 00:00 0 
+7fa2d6a03000-7fa2d6b00000 rw-p 00000000 00:00 0 
+7fa2d6b00000-7fa2d6b04000 ---p 00000000 00:00 0 
+7fa2d6b04000-7fa2d6c00000 rw-p 00000000 00:00 0 
+7fa2d6c00000-7fa2d6eed000 r--p 00000000 103:03 9209757                   /usr/lib/locale/locale-archive
+7fa2d6eff000-7fa2d6f00000 rw-p 00000000 00:00 0 
+7fa2d6f00000-7fa2d6f04000 ---p 00000000 00:00 0 
+7fa2d6f04000-7fa2d7000000 rw-p 00000000 00:00 0 
+7fa2d7000000-7fa2d7c9c000 rw-p 00001000 103:03 9970617                   /usr/lib/jvm/java-21-openjdk/lib/server/classes.jsa
+7fa2d7c9c000-7fa2d8000000 ---p 00000000 00:00 0 
+7fa2d8000000-7fa2d8040000 rw-p 00000000 00:00 0 
+7fa2d8040000-7fa2d8100000 rw-p 00000000 00:00 0 
+7fa2d8100000-7fa2d8340000 rw-p 00000000 00:00 0 
+7fa2d8340000-7fa318000000 ---p 00000000 00:00 0 
+7fa318000000-7fa318021000 rw-p 00000000 00:00 0 
+7fa318021000-7fa31c000000 ---p 00000000 00:00 0 
+7fa31c000000-7fa31d5d7000 rw-p 00000000 00:00 0 
+7fa31d5d7000-7fa320000000 ---p 00000000 00:00 0 
+7fa320000000-7fa320ee4000 rw-p 00000000 00:00 0 
+7fa320ee4000-7fa324000000 ---p 00000000 00:00 0 
+7fa324000000-7fa3241fd000 rw-p 00000000 00:00 0 
+7fa3241fd000-7fa328000000 ---p 00000000 00:00 0 
+7fa328000000-7fa328ef9000 rw-p 00000000 00:00 0 
+7fa328ef9000-7fa32c000000 ---p 00000000 00:00 0 
+7fa32c024000-7fa32c029000 r--p 00000000 103:03 9970591                   /usr/lib/jvm/java-21-openjdk/lib/libjsvml.so
+7fa32c029000-7fa32c06a000 r-xp 00005000 103:03 9970591                   /usr/lib/jvm/java-21-openjdk/lib/libjsvml.so
+7fa32c06a000-7fa32c0f3000 r--p 00046000 103:03 9970591                   /usr/lib/jvm/java-21-openjdk/lib/libjsvml.so
+7fa32c0f3000-7fa32c0f4000 r--p 000ce000 103:03 9970591                   /usr/lib/jvm/java-21-openjdk/lib/libjsvml.so
+7fa32c0f4000-7fa32c0f5000 rw-p 000cf000 103:03 9970591                   /usr/lib/jvm/java-21-openjdk/lib/libjsvml.so
+7fa32c0f5000-7fa32c4f9000 rw-p 00000000 00:00 0 
+7fa32c4f9000-7fa32ec00000 rw-p 00000000 00:00 0 
+7fa32ec83000-7fa32ec85000 r--p 00000000 103:03 9970607                   /usr/lib/jvm/java-21-openjdk/lib/libzip.so
+7fa32ec85000-7fa32ec89000 r-xp 00002000 103:03 9970607                   /usr/lib/jvm/java-21-openjdk/lib/libzip.so
+7fa32ec89000-7fa32ec8b000 r--p 00006000 103:03 9970607                   /usr/lib/jvm/java-21-openjdk/lib/libzip.so
+7fa32ec8b000-7fa32ec8c000 r--p 00007000 103:03 9970607                   /usr/lib/jvm/java-21-openjdk/lib/libzip.so
+7fa32ec8c000-7fa32ec8d000 rw-p 00008000 103:03 9970607                   /usr/lib/jvm/java-21-openjdk/lib/libzip.so
+7fa32ec8d000-7fa32ed8e000 rw-p 00000000 00:00 0 
+7fa32ed8e000-7fa32f091000 rw-p 00000000 00:00 0 
+7fa32f091000-7fa32f141000 rw-p 00000000 00:00 0 
+7fa32f141000-7fa32f3b9000 ---p 00000000 00:00 0 
+7fa32f3b9000-7fa32f3c1000 rw-p 00000000 00:00 0 
+7fa32f3c1000-7fa32f3d1000 ---p 00000000 00:00 0 
+7fa32f3d1000-7fa32f3e1000 rw-p 00000000 00:00 0 
+7fa32f3e1000-7fa32f461000 ---p 00000000 00:00 0 
+7fa32f461000-7fa32f469000 rw-p 00000000 00:00 0 
+7fa32f469000-7fa332da9000 ---p 00000000 00:00 0 
+7fa332da9000-7fa332dc7000 rw-p 00000000 00:00 0 
+7fa332dc7000-7fa332e16000 ---p 00000000 00:00 0 
+7fa332e16000-7fa332e17000 rw-p 00000000 00:00 0 
+7fa332e17000-7fa332e19000 ---p 00000000 00:00 0 
+7fa332e19000-7fa332e1b000 rw-p 00000000 00:00 0 
+7fa332e1b000-7fa332e2b000 ---p 00000000 00:00 0 
+7fa332e2b000-7fa332e2c000 rw-p 00000000 00:00 0 
+7fa332e2c000-7fa333554000 ---p 00000000 00:00 0 
+7fa333554000-7fa33356b000 rw-p 00000000 00:00 0 
+7fa33356b000-7fa3335ba000 ---p 00000000 00:00 0 
+7fa3335ba000-7fa3335bb000 rw-p 00000000 00:00 0 
+7fa3335bb000-7fa3335bd000 ---p 00000000 00:00 0 
+7fa3335bd000-7fa3335bf000 rw-p 00000000 00:00 0 
+7fa3335bf000-7fa3335cf000 ---p 00000000 00:00 0 
+7fa3335cf000-7fa3335d0000 rw-p 00000000 00:00 0 
+7fa3335d0000-7fa333cf8000 ---p 00000000 00:00 0 
+7fa333cf8000-7fa334400000 rw-p 00000000 00:00 0 
+7fa334400000-7fa334970000 rwxp 00000000 00:00 0 
+7fa334970000-7fa33b937000 ---p 00000000 00:00 0 
+7fa33b937000-7fa33bba7000 rwxp 00000000 00:00 0 
+7fa33bba7000-7fa33bec9000 ---p 00000000 00:00 0 
+7fa33bec9000-7fa33c139000 rwxp 00000000 00:00 0 
+7fa33c139000-7fa343400000 ---p 00000000 00:00 0 
+7fa343400000-7fa34bf1b000 r--s 00000000 103:03 9970608                   /usr/lib/jvm/java-21-openjdk/lib/modules
+7fa34bf1b000-7fa34bf1d000 r--p 00000000 103:03 9970596                   /usr/lib/jvm/java-21-openjdk/lib/libmanagement_ext.so
+7fa34bf1d000-7fa34bf20000 r-xp 00002000 103:03 9970596                   /usr/lib/jvm/java-21-openjdk/lib/libmanagement_ext.so
+7fa34bf20000-7fa34bf22000 r--p 00005000 103:03 9970596                   /usr/lib/jvm/java-21-openjdk/lib/libmanagement_ext.so
+7fa34bf22000-7fa34bf23000 r--p 00006000 103:03 9970596                   /usr/lib/jvm/java-21-openjdk/lib/libmanagement_ext.so
+7fa34bf23000-7fa34bf24000 rw-p 00007000 103:03 9970596                   /usr/lib/jvm/java-21-openjdk/lib/libmanagement_ext.so
+7fa34bf24000-7fa34bf7f000 r--p 00000000 103:03 9178158                   /usr/lib/locale/C.utf8/LC_CTYPE
+7fa34bf7f000-7fa34dd72000 rw-p 00000000 00:00 0 
+7fa34dd72000-7fa350000000 ---p 00000000 00:00 0 
+7fa350000000-7fa350003000 r--p 00000000 103:03 9970598                   /usr/lib/jvm/java-21-openjdk/lib/libnet.so
+7fa350003000-7fa35000b000 r-xp 00003000 103:03 9970598                   /usr/lib/jvm/java-21-openjdk/lib/libnet.so
+7fa35000b000-7fa35000d000 r--p 0000b000 103:03 9970598                   /usr/lib/jvm/java-21-openjdk/lib/libnet.so
+7fa35000d000-7fa35000e000 r--p 0000d000 103:03 9970598                   /usr/lib/jvm/java-21-openjdk/lib/libnet.so
+7fa35000e000-7fa35000f000 rw-p 0000e000 103:03 9970598                   /usr/lib/jvm/java-21-openjdk/lib/libnet.so
+7fa35000f000-7fa350016000 r--p 00000000 103:03 9970599                   /usr/lib/jvm/java-21-openjdk/lib/libnio.so
+7fa350016000-7fa35001f000 r-xp 00007000 103:03 9970599                   /usr/lib/jvm/java-21-openjdk/lib/libnio.so
+7fa35001f000-7fa350023000 r--p 00010000 103:03 9970599                   /usr/lib/jvm/java-21-openjdk/lib/libnio.so
+7fa350023000-7fa350024000 r--p 00014000 103:03 9970599                   /usr/lib/jvm/java-21-openjdk/lib/libnio.so
+7fa350024000-7fa350025000 rw-p 00015000 103:03 9970599                   /usr/lib/jvm/java-21-openjdk/lib/libnio.so
+7fa350025000-7fa350200000 rw-p 00000000 00:00 0 
+7fa350200000-7fa35029a000 r--p 00000000 103:03 9178935                   /usr/lib/libstdc++.so.6.0.36
+7fa35029a000-7fa35041d000 r-xp 0009a000 103:03 9178935                   /usr/lib/libstdc++.so.6.0.36
+7fa35041d000-7fa3504bd000 r--p 0021d000 103:03 9178935                   /usr/lib/libstdc++.so.6.0.36
+7fa3504bd000-7fa3504ce000 r--p 002bc000 103:03 9178935                   /usr/lib/libstdc++.so.6.0.36
+7fa3504ce000-7fa3504cf000 rw-p 002cd000 103:03 9178935                   /usr/lib/libstdc++.so.6.0.36
+7fa3504cf000-7fa3504d3000 rw-p 00000000 00:00 0 
+7fa3504d4000-7fa35051a000 rw-p 00000000 00:00 0 
+7fa35051a000-7fa350600000 ---p 00000000 00:00 0 
+7fa350600000-7fa350610000 r--p 00000000 103:03 9970620                   /usr/lib/jvm/java-21-openjdk/lib/server/libjvm.so
+7fa350610000-7fa3515a5000 r-xp 00010000 103:03 9970620                   /usr/lib/jvm/java-21-openjdk/lib/server/libjvm.so
+7fa3515a5000-7fa3518a2000 r--p 00fa5000 103:03 9970620                   /usr/lib/jvm/java-21-openjdk/lib/server/libjvm.so
+7fa3518a2000-7fa351978000 r--p 012a1000 103:03 9970620                   /usr/lib/jvm/java-21-openjdk/lib/server/libjvm.so
+7fa351978000-7fa3519a8000 rw-p 01377000 103:03 9970620                   /usr/lib/jvm/java-21-openjdk/lib/server/libjvm.so
+7fa3519a8000-7fa351a0f000 rw-p 00000000 00:00 0 
+7fa351a0f000-7fa351a11000 r--p 00000000 103:03 9970594                   /usr/lib/jvm/java-21-openjdk/lib/libmanagement.so
+7fa351a11000-7fa351a12000 r-xp 00002000 103:03 9970594                   /usr/lib/jvm/java-21-openjdk/lib/libmanagement.so
+7fa351a12000-7fa351a13000 r--p 00003000 103:03 9970594                   /usr/lib/jvm/java-21-openjdk/lib/libmanagement.so
+7fa351a13000-7fa351a14000 r--p 00003000 103:03 9970594                   /usr/lib/jvm/java-21-openjdk/lib/libmanagement.so
+7fa351a14000-7fa351a15000 rw-p 00004000 103:03 9970594                   /usr/lib/jvm/java-21-openjdk/lib/libmanagement.so
+7fa351a15000-7fa351a20000 rw-p 00000000 00:00 0 
+7fa351a20000-7fa351b00000 ---p 00000000 00:00 0 
+7fa351b00000-7fa351b04000 ---p 00000000 00:00 0 
+7fa351b04000-7fa351c00000 rw-p 00000000 00:00 0 
+7fa351c00000-7fa351c24000 r--p 00000000 103:03 9178117                   /usr/lib/libc.so.6
+7fa351c24000-7fa351d9f000 r-xp 00024000 103:03 9178117                   /usr/lib/libc.so.6
+7fa351d9f000-7fa351e15000 r--p 0019f000 103:03 9178117                   /usr/lib/libc.so.6
+7fa351e15000-7fa351e19000 r--p 00214000 103:03 9178117                   /usr/lib/libc.so.6
+7fa351e19000-7fa351e1b000 rw-p 00218000 103:03 9178117                   /usr/lib/libc.so.6
+7fa351e1b000-7fa351e23000 rw-p 00000000 00:00 0 
+7fa351e27000-7fa351e28000 r--p 00000000 103:03 9178165                   /usr/lib/locale/C.utf8/LC_NUMERIC
+7fa351e28000-7fa351e29000 r--p 00000000 103:03 9178168                   /usr/lib/locale/C.utf8/LC_TIME
+7fa351e29000-7fa351e2a000 r--p 00000000 103:03 9178157                   /usr/lib/locale/C.utf8/LC_COLLATE
+7fa351e2a000-7fa351e2b000 r--p 00000000 103:03 9178163                   /usr/lib/locale/C.utf8/LC_MONETARY
+7fa351e2b000-7fa351e2c000 r--p 00000000 103:03 9178162                   /usr/lib/locale/C.utf8/LC_MESSAGES/SYS_LC_MESSAGES
+7fa351e2c000-7fa351e2d000 r--p 00000000 103:03 9178166                   /usr/lib/locale/C.utf8/LC_PAPER
+7fa351e2d000-7fa351e2e000 r--p 00000000 103:03 9178164                   /usr/lib/locale/C.utf8/LC_NAME
+7fa351e2e000-7fa351e2f000 r--p 00000000 103:03 9178156                   /usr/lib/locale/C.utf8/LC_ADDRESS
+7fa351e2f000-7fa351e30000 r--p 00000000 103:03 9178167                   /usr/lib/locale/C.utf8/LC_TELEPHONE
+7fa351e30000-7fa351e31000 r--p 00000000 103:03 9178160                   /usr/lib/locale/C.utf8/LC_MEASUREMENT
+7fa351e31000-7fa351e38000 r--s 00000000 103:03 9209755                   /usr/lib/gconv/gconv-modules.cache
+7fa351e38000-7fa351e39000 r--p 00000000 103:03 9178159                   /usr/lib/locale/C.utf8/LC_IDENTIFICATION
+7fa351e39000-7fa351e3e000 rw-p 00000000 00:00 0 
+7fa351e3e000-7fa351e45000 ---p 00000000 00:00 0 
+7fa351e45000-7fa351e4f000 r--p 00000000 103:03 9970583                   /usr/lib/jvm/java-21-openjdk/lib/libjava.so
+7fa351e4f000-7fa351e5d000 r-xp 0000a000 103:03 9970583                   /usr/lib/jvm/java-21-openjdk/lib/libjava.so
+7fa351e5d000-7fa351e63000 r--p 00018000 103:03 9970583                   /usr/lib/jvm/java-21-openjdk/lib/libjava.so
+7fa351e63000-7fa351e64000 r--p 0001d000 103:03 9970583                   /usr/lib/jvm/java-21-openjdk/lib/libjava.so
+7fa351e64000-7fa351e65000 rw-p 0001e000 103:03 9970583                   /usr/lib/jvm/java-21-openjdk/lib/libjava.so
+7fa351e65000-7fa351e66000 rw-p 00000000 00:00 0 
+7fa351e66000-7fa351e6e000 rw-s 00000000 00:2e 11203                      /tmp/hsperfdata_lalit/161688
+7fa351e6e000-7fa351e6f000 ---p 00000000 00:00 0 
+7fa351e6f000-7fa351e70000 r--p 00000000 00:00 0 
+7fa351e70000-7fa351e71000 ---p 00000000 00:00 0 
+7fa351e71000-7fa351e72000 r--p 00000000 103:03 9970587                   /usr/lib/jvm/java-21-openjdk/lib/libjimage.so
+7fa351e72000-7fa351e75000 r-xp 00001000 103:03 9970587                   /usr/lib/jvm/java-21-openjdk/lib/libjimage.so
+7fa351e75000-7fa351e76000 r--p 00004000 103:03 9970587                   /usr/lib/jvm/java-21-openjdk/lib/libjimage.so
+7fa351e76000-7fa351e77000 r--p 00005000 103:03 9970587                   /usr/lib/jvm/java-21-openjdk/lib/libjimage.so
+7fa351e77000-7fa351e78000 rw-p 00006000 103:03 9970587                   /usr/lib/jvm/java-21-openjdk/lib/libjimage.so
+7fa351e78000-7fa351e7c000 r--p 00000000 103:03 9178930                   /usr/lib/libgcc_s.so.1
+7fa351e7c000-7fa351e9f000 r-xp 00004000 103:03 9178930                   /usr/lib/libgcc_s.so.1
+7fa351e9f000-7fa351ea3000 r--p 00027000 103:03 9178930                   /usr/lib/libgcc_s.so.1
+7fa351ea3000-7fa351ea4000 r--p 0002b000 103:03 9178930                   /usr/lib/libgcc_s.so.1
+7fa351ea4000-7fa351ea5000 rw-p 0002c000 103:03 9178930                   /usr/lib/libgcc_s.so.1
+7fa351ea5000-7fa351eb5000 r--p 00000000 103:03 9178127                   /usr/lib/libm.so.6
+7fa351eb5000-7fa351f51000 r-xp 00010000 103:03 9178127                   /usr/lib/libm.so.6
+7fa351f51000-7fa351fda000 r--p 000ac000 103:03 9178127                   /usr/lib/libm.so.6
+7fa351fda000-7fa351fdb000 r--p 00134000 103:03 9178127                   /usr/lib/libm.so.6
+7fa351fdb000-7fa351fdc000 rw-p 00135000 103:03 9178127                   /usr/lib/libm.so.6
+7fa351fdc000-7fa351fde000 rw-p 00000000 00:00 0 
+7fa351fde000-7fa351fe1000 r--p 00000000 103:03 9182273                   /usr/lib/libz.so.1.4
+7fa351fe1000-7fa351ff1000 r-xp 00003000 103:03 9182273                   /usr/lib/libz.so.1.4
+7fa351ff1000-7fa351ff7000 r--p 00013000 103:03 9182273                   /usr/lib/libz.so.1.4
+7fa351ff7000-7fa351ff8000 r--p 00019000 103:03 9182273                   /usr/lib/libz.so.1.4
+7fa351ff8000-7fa351ff9000 rw-p 0001a000 103:03 9182273                   /usr/lib/libz.so.1.4
+7fa351ff9000-7fa351ffb000 r--p 00000000 103:03 9970588                   /usr/lib/jvm/java-21-openjdk/lib/libjli.so
+7fa351ffb000-7fa352005000 r-xp 00002000 103:03 9970588                   /usr/lib/jvm/java-21-openjdk/lib/libjli.so
+7fa352005000-7fa352008000 r--p 0000c000 103:03 9970588                   /usr/lib/jvm/java-21-openjdk/lib/libjli.so
+7fa352008000-7fa352009000 r--p 0000f000 103:03 9970588                   /usr/lib/jvm/java-21-openjdk/lib/libjli.so
+7fa352009000-7fa35200a000 rw-p 00010000 103:03 9970588                   /usr/lib/jvm/java-21-openjdk/lib/libjli.so
+7fa35200a000-7fa35200c000 rw-p 00000000 00:00 0 
+7fa35200c000-7fa35202e000 r--p 00000000 103:03 11273236                  /etc/ld.so.cache
+7fa35202e000-7fa352032000 r--p 00000000 00:00 0                          [vvar]
+7fa352032000-7fa352034000 r--p 00000000 00:00 0                          [vvar_vclock]
+7fa352034000-7fa352036000 r-xp 00000000 00:00 0                          [vdso]
+7fa352036000-7fa352037000 r--p 00000000 103:03 9178108                   /usr/lib/ld-linux-x86-64.so.2
+7fa352037000-7fa352064000 r-xp 00001000 103:03 9178108                   /usr/lib/ld-linux-x86-64.so.2
+7fa352064000-7fa352073000 r--p 0002e000 103:03 9178108                   /usr/lib/ld-linux-x86-64.so.2
+7fa352073000-7fa352075000 r--p 0003d000 103:03 9178108                   /usr/lib/ld-linux-x86-64.so.2
+7fa352075000-7fa352076000 rw-p 0003f000 103:03 9178108                   /usr/lib/ld-linux-x86-64.so.2
+7fa352076000-7fa352077000 rw-p 00000000 00:00 0 
+7fffacc76000-7fffacc97000 rw-p 00000000 00:00 0                          [stack]
+ffffffffff600000-ffffffffff601000 --xp 00000000 00:00 0                  [vsyscall]
+Total number of mappings: 230
+
+JVMTI agents: none
+
+
+VM Arguments:
+java_command: /home/lalit/Projects/Hymdalll/target/surefire/surefirebooter-20261216215402572_3.jar /home/lalit/Projects/Hymdalll/target/surefire 2026-12-16T21-54-02_484-jvmRun1 surefire-20261216215402572_1tmp surefire_0-20261216215402572_2tmp
+java_class_path (initial): /home/lalit/Projects/Hymdalll/target/surefire/surefirebooter-20261216215402572_3.jar
+Launcher Type: SUN_STANDARD
+
+[Global flags]
+     intx CICompilerCount                          = 4                                         {product} {ergonomic}
+     uint ConcGCThreads                            = 2                                         {product} {ergonomic}
+     uint G1ConcRefinementThreads                  = 8                                         {product} {ergonomic}
+   size_t G1HeapRegionSize                         = 2097152                                   {product} {ergonomic}
+    uintx GCDrainStackTargetSize                   = 64                                        {product} {ergonomic}
+   size_t InitialHeapSize                          = 257949696                                 {product} {ergonomic}
+   size_t MarkStackSize                            = 4194304                                   {product} {ergonomic}
+   size_t MaxHeapSize                              = 4102029312                                {product} {ergonomic}
+   size_t MaxNewSize                               = 2459959296                                {product} {ergonomic}
+   size_t MinHeapDeltaBytes                        = 2097152                                   {product} {ergonomic}
+   size_t MinHeapSize                              = 8388608                                   {product} {ergonomic}
+    uintx NonNMethodCodeHeapSize                   = 5839372                                {pd product} {ergonomic}
+    uintx NonProfiledCodeHeapSize                  = 122909434                              {pd product} {ergonomic}
+    uintx ProfiledCodeHeapSize                     = 122909434                              {pd product} {ergonomic}
+    uintx ReservedCodeCacheSize                    = 251658240                              {pd product} {ergonomic}
+     bool SegmentedCodeCache                       = true                                      {product} {ergonomic}
+   size_t SoftMaxHeapSize                          = 4102029312                             {manageable} {ergonomic}
+     bool UseCompressedOops                        = true                           {product lp64_product} {ergonomic}
+     bool UseG1GC                                  = true                                      {product} {ergonomic}
+
+Logging:
+Log output configuration:
+ #0: stdout all=warning uptime,level,tags foldmultilines=false
+ #1: stderr all=off uptime,level,tags foldmultilines=false
+
+Release file:
+IMPLEMENTOR="Arch Linux"
+JAVA_RUNTIME_VERSION="21.0.13.1+2"
+JAVA_VERSION="21.0.13.1"
+JAVA_VERSION_DATE="2026-11-17"
+LIBC="gnu"
+MODULES="java.base java.compiler java.datatransfer java.xml java.prefs java.desktop java.instrument java.logging java.management java.security.sasl java.naming java.rmi java.management.rmi java.net.http java.scripting java.security.jgss java.transaction.xa java.sql java.sql.rowset java.xml.crypto java.se java.smartcardio jdk.accessibility jdk.internal.jvmstat jdk.attach jdk.charsets jdk.internal.opt jdk.zipfs jdk.compiler jdk.crypto.ec jdk.crypto.cryptoki jdk.dynalink jdk.internal.ed jdk.editpad jdk.hotspot.agent jdk.httpserver jdk.incubator.vector jdk.internal.le jdk.internal.vm.ci jdk.internal.vm.compiler jdk.internal.vm.compiler.management jdk.jartool jdk.javadoc jdk.jcmd jdk.management jdk.management.agent jdk.jconsole jdk.jdeps jdk.jdwp.agent jdk.jdi jdk.jfr jdk.jlink jdk.jpackage jdk.jshell jdk.jsobject jdk.jstatd jdk.localedata jdk.management.jfr jdk.naming.dns jdk.naming.rmi jdk.net jdk.nio.mapmode jdk.random jdk.sctp jdk.security.auth jdk.security.jgss jdk.unsupported jdk.unsupported.desktop jdk.xml.dom"
+OS_ARCH="x86_64"
+OS_NAME="Linux"
+SOURCE=""
+
+Environment Variables:
+JAVA_HOME=/usr/lib/jvm/default
+PATH=/home/lalit/.codex/packages/app-server-daemon/releases/0.178.0-x86_64-unknown-linux-musl/codex-path:/home/lalit/.local/bin:/home/lalit/.codex/tmp/arg0-linux/codex-arg0UpQfVa:/home/lalit/.codex/packages/app-server-daemon/releases/0.178.0-x86_64-unknown-linux-musl/codex-path:/home/lalit/.codex/tmp/arg0-linux/codex-arg0ZsRXyh:/home/lalit/.codex/packages/app-server-daemon/releases/0.177.4-x86_64-unknown-linux-musl/codex-path:/home/lalit/.codex/tmp/arg0-linux/codex-arg0IWgvaL:/home/lalit/.codex/packages/standalone/releases/0.177.4-x86_64-unknown-linux-musl/codex-path:/usr/lib/jvm/default/bin:/home/lalit/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/var/lib/flatpak/exports/bin:/usr/lib/jvm/default/bin:/usr/bin/site_perl:/usr/bin/vendor_perl:/usr/bin/core_perl
+SHELL=/usr/bin/zsh
+DISPLAY=:0
+WAYLAND_DISPLAY=wayland-1
+LANG=en_US.UTF-8
+LC_ALL=C.UTF-8
+LC_CTYPE=C.UTF-8
+TERM=xterm-256color
+
+Active Locale:
+LC_ALL=C.UTF-8
+LC_COLLATE=C.UTF-8
+LC_CTYPE=C.UTF-8
+LC_MESSAGES=C.UTF-8
+LC_MONETARY=C.UTF-8
+LC_NUMERIC=C.UTF-8
+LC_TIME=C.UTF-8
+
+Signal Handlers:
+   SIGSEGV: 0x00007fa351498760 in libjvm.so+15304544, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, unblocked
+    SIGBUS: 0x00007fa351498760 in libjvm.so+15304544, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, unblocked
+    SIGFPE: 0x00007fa351498760 in libjvm.so+15304544, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, unblocked
+   SIGPIPE: 0x00007fa3512d8f30 in libjvm.so+13471536, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, blocked
+   SIGXFSZ: 0x00007fa3512d8f30 in libjvm.so+13471536, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, blocked
+    SIGILL: 0x00007fa351498760 in libjvm.so+15304544, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, unblocked
+   SIGUSR2: 0x00007fa3512da910 in libjvm.so+13478160, mask=00000000000000000000000000000000, flags=SA_RESTART|SA_SIGINFO, blocked
+    SIGHUP: 0x00007fa3512d8250 in libjvm.so+13468240, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, blocked
+    SIGINT: 0x00007fa3512d8250 in libjvm.so+13468240, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, blocked
+   SIGTERM: 0x00007fa3512d8250 in libjvm.so+13468240, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, blocked
+   SIGQUIT: 0x00007fa3512d8250 in libjvm.so+13468240, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, blocked
+   SIGTRAP: 0x00007fa351498760 in libjvm.so+15304544, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, unblocked
+
+
+Periodic native trim disabled
+
+---------------  S Y S T E M  ---------------
+
+OS:
+NAME="Arch Linux"
+PRETTY_NAME="Arch Linux"
+ID=arch
+BUILD_ID=rolling
+ANSI_COLOR="38;2;23;147;209"
+HOME_URL="https://archlinux.org/"
+DOCUMENTATION_URL="https://wiki.archlinux.org/"
+SUPPORT_URL="https://bbs.archlinux.org/"
+BUG_REPORT_URL="https://gitlab.archlinux.org/groups/archlinux/-/issues"
+PRIVACY_POLICY_URL="https://terms.archlinux.org/docs/privacy-policy/"
+LOGO=archlinux-logo
+uname: Linux 7.3.7-arch1-1 #1 SMP PREEMPT_DYNAMIC Fri, 04 Dec 2026 16:41:30 +0000 x86_64
+OS uptime: 0 days 10:09 hours
+libc: glibc 2.44 NPTL 2.44 
+rlimit (soft/hard): STACK 8192k/infinity , CORE infinity/infinity , NPROC 61967/61967 , NOFILE 524288/524288 , AS infinity/infinity , CPU infinity/infinity , DATA infinity/infinity , FSIZE infinity/infinity , MEMLOCK 8192k/8192k
+load average: 1.03 1.23 2.09
+
+/proc/meminfo:
+MemTotal:       16017440 kB
+MemFree:          943632 kB
+MemAvailable:    7809536 kB
+Buffers:           92120 kB
+Cached:          7399976 kB
+SwapCached:         4868 kB
+Active:          6560752 kB
+Inactive:        7600756 kB
+Active(anon):    5100932 kB
+Inactive(anon):  2019620 kB
+Active(file):    1459820 kB
+Inactive(file):  5581136 kB
+Unevictable:      270672 kB
+Mlocked:             116 kB
+SwapTotal:       4194300 kB
+SwapFree:        3784448 kB
+Zswap:             58564 kB
+Zswapped:         338572 kB
+Dirty:              3924 kB
+Writeback:             0 kB
+AnonPages:       6770120 kB
+Mapped:          2354100 kB
+Shmem:            896008 kB
+KReclaimable:     170440 kB
+Slab:             326688 kB
+SReclaimable:     170440 kB
+SUnreclaim:       156248 kB
+KernelStack:       23248 kB
+PageTables:        73108 kB
+SecPageTables:      2164 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:    12203020 kB
+Committed_AS:   23008776 kB
+VmallocTotal:   34359738367 kB
+VmallocUsed:       77984 kB
+VmallocChunk:          0 kB
+Percpu:             6944 kB
+HardwareCorrupted:     0 kB
+AnonHugePages:    788480 kB
+ShmemHugePages:   612352 kB
+ShmemPmdMapped:        0 kB
+FileHugePages:    149504 kB
+FilePmdMapped:    126976 kB
+CmaTotal:              0 kB
+CmaFree:               0 kB
+Unaccepted:            0 kB
+Balloon:               0 kB
+GPUActive:             0 kB
+GPUReclaim:            0 kB
+HugePages_Total:       0
+HugePages_Free:        0
+HugePages_Rsvd:        0
+HugePages_Surp:        0
+Hugepagesize:       2048 kB
+Hugetlb:               0 kB
+DirectMap4k:      175840 kB
+DirectMap2M:     7862272 kB
+DirectMap1G:     8388608 kB
+
+/sys/kernel/mm/transparent_hugepage/enabled: [always] madvise never
+/sys/kernel/mm/transparent_hugepage/hpage_pmd_size: 2097152
+/sys/kernel/mm/transparent_hugepage/defrag (defrag/compaction efforts parameter): always defer defer+madvise [madvise] never
+
+Process Memory:
+Virtual Size: 6178028K (peak: 6178556K)
+Resident Set Size: 177584K (peak: 200748K) (anon: 151860K, file: 25692K, shmem: 32K)
+Swapped out: 0K
+C-Heap outstanding allocations: 78076K, retained: 20783K
+glibc malloc tunables: (default)
+
+/proc/sys/kernel/threads-max (system-wide limit on the number of threads): 123935
+/proc/sys/vm/max_map_count (maximum number of memory map areas a process may have): 1048576
+/proc/sys/vm/swappiness (control to define how aggressively the kernel swaps out anonymous memory): 60
+/proc/sys/kernel/pid_max (system-wide limit on number of process identifiers): 4194304
+
+container information not found.
+Steal ticks since vm start: 0
+Steal ticks percentage since vm start:  0.000
+
+CPU: total 8 (initial active 8) (4 cores per cpu, 2 threads per core) family 6 model 142 stepping 12 microcode 0x100, cx8, cmov, fxsr, ht, mmx, 3dnowpref, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, lzcnt, tsc, tscinvbit, avx, avx2, aes, erms, clmul, bmi1, bmi2, adx, fma, vzeroupper, clflush, clflushopt, rdtscp, f16c
+CPU Model and flags from /proc/cpuinfo:
+model name	: Intel(R) Core(TM) i7-10510U CPU @ 1.80GHz
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust sgx bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities
+
+Online cpus: 0-7
+Offline cpus: 
+BIOS frequency limitation: <Not Available>
+Frequency switch latency (ns): 0
+Available cpu frequencies: <Not Available>
+Current governor: powersave
+Core performance/turbo boost: <Not Available>
+
+Memory: 4k page, physical 16017440k(7809536k free), swap 4194300k(3784448k free)
+Page Sizes: 4k
+
+vm_info: OpenJDK 64-Bit Server VM (21.0.13.1+2) for linux-amd64 JRE (21.0.13.1+2), built on 2026-11-17T21:30:48Z by "builduser" with gcc 16.2.1 20260810
+
+END.

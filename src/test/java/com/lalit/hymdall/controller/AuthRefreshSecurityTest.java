@@ -9,6 +9,7 @@ import com.lalit.hymdall.security.SecurityConfig;
 import com.lalit.hymdall.service.AuthenticationService;
 import com.lalit.hymdall.service.UserRegistrationService;
 import jakarta.servlet.http.Cookie;
+import org.springframework.mock.web.MockHttpSession;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
@@ -25,6 +26,7 @@ import java.time.Instant;
 import java.util.UUID;
 
 import static org.hamcrest.Matchers.containsString;
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -144,6 +146,50 @@ class AuthRefreshSecurityTest {
         mockMvc.perform(post("/api/v1/auth/logout")
                         .cookie(new Cookie("hymdall_refresh", "valid-refresh")))
                 .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void logout_withSessionInvalidatesSessionAndRepeatedLogoutIsSafe() throws Exception {
+        MockHttpSession session = new MockHttpSession();
+        var csrfResult = mockMvc.perform(get("/api/v1/auth/csrf").session(session))
+                .andExpect(status().isNoContent()).andReturn();
+        Cookie xsrf = csrfResult.getResponse().getCookie("XSRF-TOKEN");
+
+        mockMvc.perform(post("/api/v1/auth/logout").session(session)
+                        .cookie(xsrf).header("X-XSRF-TOKEN", xsrf.getValue()))
+                .andExpect(status().isNoContent())
+                .andExpect(header().string(HttpHeaders.SET_COOKIE, containsString("Max-Age=0")));
+        assertThat(session.isInvalid()).isTrue();
+        verify(authenticationService).logout(null);
+
+        Cookie nextCsrf = fetchCsrfCookie();
+        mockMvc.perform(post("/api/v1/auth/logout").cookie(nextCsrf)
+                        .header("X-XSRF-TOKEN", nextCsrf.getValue()))
+                .andExpect(status().isNoContent())
+                .andExpect(header().string(HttpHeaders.SET_COOKIE, containsString("Max-Age=0")));
+        verify(authenticationService, org.mockito.Mockito.times(2)).logout(null);
+    }
+
+    @Test
+    void logoutDoesNotInvalidateAlreadyIssuedStatelessAccessToken() throws Exception {
+        Cookie xsrf = fetchCsrfCookie();
+        Jwt jwt = Jwt.withTokenValue("valid-jwt")
+                .header("alg", "RS256")
+                .subject(UUID.randomUUID().toString())
+                .issuer("hymdall")
+                .issuedAt(Instant.now())
+                .expiresAt(Instant.now().plusSeconds(900))
+                .build();
+        when(jwtDecoder.decode("valid-jwt")).thenReturn(jwt);
+
+        mockMvc.perform(post("/api/v1/auth/logout")
+                        .header("X-XSRF-TOKEN", xsrf.getValue())
+                        .cookie(xsrf, new Cookie("hymdall_refresh", "refresh"))
+                        .header(HttpHeaders.AUTHORIZATION, "Bearer valid-jwt"))
+                .andExpect(status().isNoContent());
+        mockMvc.perform(get("/api/v1/auth/test")
+                        .header(HttpHeaders.AUTHORIZATION, "Bearer valid-jwt"))
+                .andExpect(status().isOk());
     }
 
     @Test
